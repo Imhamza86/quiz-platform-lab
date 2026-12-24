@@ -35,10 +35,11 @@ The product prioritizes dependable learner submissions, transparent teacher-led 
 - .github/workflows/ci.yml — typecheck, lint, production build and Playwright browser checks.
 - tests/ — browser smoke tests for dashboard filtering and the tab-local authoring flow.
 - .env.example — placeholder environment variables only.
+- [Supabase integration plan](supabase/README.md) — dedicated project and RLS rollout plan.
 
 ## Current prototype
 
-The first implementation milestone includes a responsive workspace overview, an illustrative assessment list with working local search/status filters, and a two-step authoring flow: assessment details followed by a multiple-choice question builder with option editing, correct-answer selection, marks, add/remove controls and local validation. Drafts are kept in the current browser tab only. All sample metrics and records are illustrative; no server-side data is persisted and no backend is connected. The matching editable Figma file contains desktop overview and assessment-authoring pages.
+The first implementation milestone includes a responsive workspace overview, an illustrative assessment list with working local search/status filters, and a two-step authoring flow: assessment details followed by a question builder supporting multiple-choice and short-answer items, option editing, correct-answer selection, marks, add/remove controls and local validation. Drafts are kept in the current browser tab only. All sample metrics and records are illustrative; no server-side data is persisted and no backend is connected. The matching editable Figma file contains desktop overview and assessment-authoring pages.
 
 ## Architecture direction
 
