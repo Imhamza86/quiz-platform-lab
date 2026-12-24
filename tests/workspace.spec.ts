@@ -72,3 +72,33 @@ test.describe("assessment authoring", () => {
     await expect(page.getByRole("link", { name: "Return to assessment details" })).toBeVisible();
   });
 });
+
+test.describe("dashboard customization and motion", () => {
+  test("shows contextual panels and supports saving a custom widget layout", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Class score distribution" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Learner highlights" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Suggested next steps" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Customize layout" }).click();
+    await expect(page.getByRole("region", { name: "Customizable dashboard panels" })).toBeVisible();
+    await page.getByRole("checkbox", { name: "Learner highlights" }).uncheck();
+    await expect(page.getByRole("heading", { name: "Learner highlights" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Save layout" }).click();
+    await expect(page.getByRole("button", { name: "Saved" })).toBeVisible();
+
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Learner highlights" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Customize layout" }).click();
+    await page.getByRole("button", { name: "Reset" }).click();
+    await expect(page.getByRole("heading", { name: "Learner highlights" })).toBeVisible();
+  });
+
+  test("keeps dashboard panels readable at a mobile viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Good morning, educator." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Assessment activity" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Class score distribution" })).toBeVisible();
+  });
+});
