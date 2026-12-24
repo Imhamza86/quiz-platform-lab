@@ -2,7 +2,7 @@
 
 **Working label:** Assessment Workspace (temporary descriptor, not a final product name)  
 **Milestone:** Foundation UI prototype  
-**Status:** GitHub Actions typecheck, lint, production build and Playwright browser tests all pass on commit `c1fc168`. A Vercel preview deployment is READY from application commit `52811bf`.
+**Status:** GitHub Actions typecheck, lint, production build and Playwright browser tests all pass on commit `96cc46b`. A Vercel preview deployment is READY from application commit `52811bf`.
 
 ## What exists in this milestone
 
@@ -12,7 +12,7 @@
 - Two-step assessment authoring: details form plus a question builder supporting multiple-choice and short-answer items, option editing, correct-answer selection, marks, add/remove controls and local validation.
 - Temporary draft transfer and saving in browser session storage only; no backend persistence.
 - Accessible labels, keyboard focus states, reduced-motion handling and mobile layouts.
-- GitHub Actions typecheck, lint, production build and Playwright browser smoke tests all pass on commit `52811bf`.
+- GitHub Actions typecheck, lint, production build and Playwright browser smoke tests all pass on commit `96cc46b`.
 - Editable Figma desktop screens for the workspace overview and assessment-authoring form ([design file](https://www.figma.com/design/uet4R6tzL8ZrVpeKeu3j52); [design notes](design/FIGMA-DESIGN.md)).
 - Environment-variable template with no credentials.
 
@@ -36,4 +36,4 @@ The dashboard records are illustrative and must never be interpreted as real lea
 
 ## Validation status
 
-The current implementation commit has passed GitHub Actions typecheck, lint, production build and Playwright browser smoke tests. The app code is deployed to a READY Vercel preview: https://assessment-workspace-g5qes0k53-imhamza86.vercel.app. Deployment Protection (Vercel team sign-in) remains enabled. The preview contains the same application source as commit `52811bf`; later changes are documentation-only. No production deployment has been made.
+The latest branch commit has passed GitHub Actions typecheck, lint, production build and Playwright browser smoke tests. The app code is deployed to a READY Vercel preview: https://assessment-workspace-g5qes0k53-imhamza86.vercel.app. Deployment Protection (Vercel team sign-in) remains enabled. The preview contains the same application source as commit `52811bf`; later changes are documentation-only. No production deployment has been made.
