@@ -2,7 +2,7 @@
 
 **Working label:** Assessment Workspace (temporary descriptor, not a final product name)  
 **Milestone:** Foundation UI prototype  
-**Status:** Source scaffold committed to the implementation branch; CI validation pending.
+**Status:** Source scaffold committed; GitHub Actions typecheck, lint and production build all pass on commit `60dd763`. A Vercel preview build is in progress.
 
 ## What exists in this milestone
 
@@ -11,7 +11,8 @@
 - Assessment list search and status filters (client-side prototype behavior).
 - Initial assessment-details form with client-side validation.
 - Accessible labels, keyboard focus states, reduced-motion handling and mobile layouts.
-- GitHub Actions workflow for typecheck, lint and production build.
+- GitHub Actions workflow for typecheck, lint and production build (passing on the current implementation commit).
+- Editable Figma desktop screens for the workspace overview and assessment-authoring form ([design file](https://www.figma.com/design/uet4R6tzL8ZrVpeKeu3j52); [design notes](design/FIGMA-DESIGN.md)).
 - Environment-variable template with no credentials.
 
 ## Explicitly not connected
@@ -34,4 +35,4 @@ The dashboard records are illustrative and must never be interpreted as real lea
 
 ## Validation status
 
-Do not describe the application as build-verified until the GitHub Actions workflow reports success. No production deployment is made by this milestone.
+Do not describe the application as build-verified until the GitHub Actions workflow reports success. A Vercel project is linked to this repository. A preview build is being tested from the implementation branch; no production deployment is intended or claimed.
