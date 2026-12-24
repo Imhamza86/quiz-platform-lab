@@ -1,0 +1,175 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+type Draft = {
+  title: string;
+  subject: string;
+  group: string;
+  description: string;
+  questions?: Question[];
+  updatedAt?: string;
+};
+
+type Question = {
+  id: string;
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  points: number;
+};
+
+const STORAGE_KEY = "assessment-workspace:draft";
+
+function makeQuestion(): Question {
+  return {
+    id: `q-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    prompt: "",
+    options: ["", "", "", ""],
+    correctIndex: 0,
+    points: 1
+  };
+}
+
+export function QuestionBuilder() {
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        setError("There is no assessment draft in this browser tab yet. Start with the assessment details first.");
+        setReady(true);
+        return;
+      }
+      const parsed = JSON.parse(raw) as Draft;
+      if (!parsed.title || !parsed.subject || !parsed.group) {
+        setError("The saved assessment details are incomplete. Return to the details step and try again.");
+        setReady(true);
+        return;
+      }
+      setDraft(parsed);
+      setQuestions(parsed.questions?.length ? parsed.questions : [makeQuestion()]);
+    } catch {
+      setError("The temporary draft could not be read. Return to the details step to start again.");
+    }
+    setReady(true);
+  }, []);
+
+  function updateQuestion(id: string, patch: Partial<Question>) {
+    setQuestions((current) => current.map((question) => question.id === id ? { ...question, ...patch } : question));
+    setMessage("");
+  }
+
+  function updateOption(question: Question, index: number, value: string) {
+    const options = [...question.options];
+    options[index] = value;
+    updateQuestion(question.id, { options });
+  }
+
+  function saveDraft() {
+    if (!draft) return;
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+        ...draft,
+        questions,
+        updatedAt: new Date().toISOString()
+      }));
+      setMessage("Draft saved in this browser tab. It is not stored on a server yet.");
+    } catch {
+      setMessage("The browser could not save this temporary draft. Check storage settings and try again.");
+    }
+  }
+
+  function validateQuestions() {
+    const incomplete = questions.findIndex((question) => {
+      const filledOptions = question.options.filter((option) => option.trim());
+      return !question.prompt.trim() || filledOptions.length < 2 ||
+        !question.options[question.correctIndex]?.trim() || question.points < 1;
+    });
+    if (questions.length === 0) {
+      setMessage("Add at least one question before validating the assessment.");
+      return;
+    }
+    if (incomplete !== -1) {
+      setMessage(`Question ${incomplete + 1} needs a prompt, at least two options, a correct answer and at least one mark.`);
+      return;
+    }
+    saveDraft();
+    setMessage("Question set validated locally. Delivery settings and server-side saving are not connected yet.");
+  }
+
+  if (!ready) {
+    return <div className="question-loading" role="status">Loading your tab-local draft…</div>;
+  }
+
+  if (error || !draft) {
+    return (
+      <section className="assessment-form question-empty">
+        <strong>Draft not found</strong>
+        <p>{error || "Start by entering the assessment details."}</p>
+        <Link className="primary-button" href="/assessments/new">Return to assessment details</Link>
+      </section>
+    );
+  }
+
+  return (
+    <div className="question-builder">
+      <section className="draft-summary">
+        <div>
+          <span className="section-kicker">CURRENT ASSESSMENT</span>
+          <h2>{draft.title}</h2>
+          <p>{draft.subject} <span>·</span> {draft.group}</p>
+        </div>
+        <span className="draft-state"><span /> LOCAL DRAFT</span>
+      </section>
+
+      <div className="question-builder-heading">
+        <div><h2>Questions <span>{questions.length}</span></h2><p>Multiple choice · one correct answer per question</p></div>
+        <button className="secondary-button" type="button" onClick={() => { setQuestions((current) => [...current, makeQuestion()]); setMessage(""); }}>+ Add question</button>
+      </div>
+
+      <div className="question-stack">
+        {questions.map((question, index) => (
+          <section className="question-card" key={question.id}>
+            <div className="question-card-top">
+              <div className="question-number">QUESTION {String(index + 1).padStart(2, "0")}</div>
+              <div className="question-card-actions">
+                <label className="points-field">Marks <input aria-label={`Marks for question ${index + 1}`} type="number" min="1" max="100" value={question.points} onChange={(event) => updateQuestion(question.id, { points: Number(event.target.value) })} /></label>
+                <button className="remove-question" type="button" aria-label={`Remove question ${index + 1}`} onClick={() => { setQuestions((current) => current.filter((item) => item.id !== question.id)); setMessage(""); }}>Remove</button>
+              </div>
+            </div>
+            <label className="field-label" htmlFor={`prompt-${question.id}`}>Question prompt <span>Required</span></label>
+            <textarea id={`prompt-${question.id}`} className="form-input form-textarea question-prompt" rows={3} maxLength={800} value={question.prompt} onChange={(event) => updateQuestion(question.id, { prompt: event.target.value })} placeholder="Write a clear, focused question…" />
+            <div className="options-heading"><strong>Answer options</strong><span>Select the correct answer</span></div>
+            <div className="option-list">
+              {question.options.map((option, optionIndex) => (
+                <div className={question.correctIndex === optionIndex ? "option-row correct" : "option-row"} key={optionIndex}>
+                  <label className="correct-selector" aria-label={`Mark option ${optionIndex + 1} as correct`}>
+                    <input type="radio" name={`correct-${question.id}`} checked={question.correctIndex === optionIndex} onChange={() => updateQuestion(question.id, { correctIndex: optionIndex })} />
+                    <span>{String.fromCharCode(65 + optionIndex)}</span>
+                  </label>
+                  <input className="form-input option-input" aria-label={`Option ${optionIndex + 1} for question ${index + 1}`} value={option} maxLength={240} onChange={(event) => updateOption(question, optionIndex, event.target.value)} placeholder={`Option ${String.fromCharCode(65 + optionIndex)}`} />
+                  {question.correctIndex === optionIndex && <span className="correct-label">Correct</span>}
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+        {questions.length === 0 && <div className="empty-state"><strong>No questions yet</strong><span>Add your first question to begin.</span></div>}
+      </div>
+
+      <div className="question-actions">
+        <Link className="secondary-button" href="/assessments/new">Back to details</Link>
+        <div><button className="secondary-button" type="button" onClick={saveDraft}>Save local draft</button><button className="primary-button" type="button" onClick={validateQuestions}>Validate question set →</button></div>
+      </div>
+      {message && <p className="form-message" role="status">{message}</p>}
+      <p className="question-boundary">This step is a local prototype. Correct-answer selection and validation work in the browser, but no grading, publishing, learner delivery or durable database write exists yet.</p>
+    </div>
+  );
+}
