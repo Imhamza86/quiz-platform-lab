@@ -29,3 +29,7 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run end-to-end smoke tests
+        run: npm run test:e2e
