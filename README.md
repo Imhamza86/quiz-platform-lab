@@ -39,7 +39,7 @@ The product prioritizes dependable learner submissions, transparent teacher-led 
 
 ## Current prototype
 
-The current browser-side prototype includes an animated, customizable educator dashboard; assessment details and question authoring; multiple-choice and short-answer questions; editable answer options, duplication and ordering; local assessment saving; an assessment library and private author preview; and a question bank generated from saved work. Dashboard layout and authored assessments are stored in this browser only. Sample metrics and learner identities are illustrative. No server, learner delivery, real analytics, grading service or AI inference is connected. The matching editable Figma file contains desktop overview and assessment-authoring pages.
+The current browser-side prototype includes an animated, customizable educator dashboard; assessment details and question authoring; multiple-choice and short-answer questions; editable answer options, duplication and ordering; local assessment saving; an assessment library and private author preview; a question bank generated from saved work; and session planning. Submission review and insights currently show honest empty states rather than invented learner data. Dashboard layout, authored assessments and session plans are stored in this browser only. Sample metrics and learner identities are illustrative. No server, learner delivery, real analytics, grading service or AI inference is connected. The matching editable Figma file contains desktop overview and assessment-authoring pages.
 
 ## Architecture direction
 
