@@ -1,54 +1,44 @@
 # Implementation status
 
 **Working label:** Assessment Workspace (temporary descriptor; final product name undecided)  
-**Current milestone:** Animated, customizable workspace dashboard  
-**Status:** First meaningful product rebuild pass committed; validation is running for the previous dashboard commit and the latest widget tests are queued.
+**Current milestone:** Animated educator workspace and local authoring/library workflows  
+**Status:** Browser-side product prototype expanded; CI validation is being run against the latest branch head.
 
-## Delivered in the current pass
+## Delivered
 
-- Replaced the single-purpose overview with a more complete dashboard composition informed by the supplied Quizvio reference.
-- Added a restrained motion layer: staggered page/card entrance, animated chart bars, row arrival, hover/press feedback and reduced-motion support.
-- Added four dashboard panels: assessment activity, score distribution, learner highlights and contextual teaching suggestions.
-- Added dashboard customization: drag-to-reorder on desktop, keyboard-accessible move controls, widget visibility toggles, browser-local save and reset.
-- Added a mobile navigation surface and single-column dashboard behavior.
-- Added Playwright coverage for widget visibility persistence, reset behavior and mobile rendering.
-- Kept all sample metrics and learner identities explicitly illustrative.
+- Responsive educator workspace with animated entrances, hover/press feedback, staggered assessment rows, animated score bars and reduced-motion support.
+- Four dashboard panels: assessment activity, score distribution, learner highlights and teaching suggestions. Sample metrics and learner identities are clearly illustrative.
+- Customizable dashboard: desktop drag-to-reorder, keyboard-accessible move controls, show/hide widgets, browser-local layout save and reset.
+- Assessment details form and multiple-choice / short-answer question builder.
+- Dynamic question authoring: editable prompts/options, correct-answer selection, marks, add/remove options, duplicate/reorder/remove questions, local validation and total-mark calculation.
+- Save validated assessments to browser local storage, with generated IDs and private author preview.
+- Assessment library with search, question/mark counts, deletion and assessment detail view.
+- Question bank automatically aggregated from locally saved assessments, with type/search filters, answer-key preview and copy-prompt action.
+- Responsive mobile layouts and mobile navigation.
+- Playwright coverage for dashboard filters, widget customization/persistence, mobile rendering, authoring and save/library/question-bank flows.
 
-## Existing foundation
+## What is deliberately not claimed
 
-- Next.js App Router + TypeScript.
-- Two-step assessment authoring flow with multiple-choice and short-answer questions.
-- Editable options, correct-answer selection, marks, add/remove controls and local validation.
-- Draft transfer and saving in browser session storage only.
-- CI workflow for typecheck, lint, production build and Playwright browser tests.
-
-## Not yet implemented
-
-- Complete assessment lifecycle and persistent question bank.
-- Real-time live-session transport, server-authoritative timing, connection recovery or event audit.
-- Learner attempt experience, autosave, submission receipts and accommodations.
-- Submission review, rubrics, moderation and controlled feedback release.
-- Real analytics backed by persisted data.
-- Actual AI inference or model integrations.
-- Authentication, workspace membership, authorization, database, RLS or storage.
-- Production deployment.
-
-The live-session, review and analytics panels are product workflows still to build; the dashboard's score and learner panels currently use clearly marked fictional fixtures. No AI inference, real learner records or camera monitoring is active.
+- No backend or cross-device persistence. Assessment records and dashboard layout are stored in this browser only.
+- No learner-facing delivery, real-time session transport, authentication, roles, organization membership, server-authoritative timing, grading service, submissions, review workflow, analytics pipeline or AI inference.
+- Dashboard metrics and learner highlights are interface fixtures, not school data or real analytics.
+- The product does not use camera monitoring or automated misconduct verdicts.
+- No production deployment. The existing Vercel preview requires team sign-in and must be refreshed for visual acceptance.
 
 ## Infrastructure boundary
 
-The existing Supabase project **Attendly** remains untouched. A dedicated project has not been provisioned. Backend work stays paused until the product workflows and the separate project boundary are ready.
+The existing Supabase project **Attendly** remains untouched. A dedicated project has not been provisioned. Backend work is intentionally separate from the existing project.
 
 ## Validation
 
-The new dashboard and test changes are committed on `implementation/foundation`. GitHub Actions is responsible for typecheck, lint, production build and browser tests. Do not mark the latest head validated until its exact commit has a successful run. The existing Vercel preview requires team sign-in and must be refreshed before visual acceptance; no production deployment has been made.
+The CI workflow runs TypeScript typechecking, ESLint, a Next.js production build and Playwright browser tests. The exact latest branch head must have a successful run before the milestone is called validated. A previous run exposed a flaky widget-visibility interaction test; the control and test were corrected and the new run is being checked.
 
-## Next engineering sequence
+## Remaining product milestones
 
-1. Verify the current dashboard CI run and repair any failures.
-2. Build the assessment management and question-bank workflows.
-3. Implement a responsible live-session operations view with real participant state only after backend contracts exist.
-4. Build teacher-led submission review and feedback release.
-5. Add analytics only from persisted, validated data.
-6. Provision isolated backend infrastructure only when owner-side organization requirements are satisfied.
-7. Complete accessibility, responsive, security and end-to-end acceptance before merge or release.
+1. Complete the educator workflows for live-session operations, learner attempts, submission review and feedback release.
+2. Define server contracts, identity/authorization boundaries, database schema, audit events and RLS before connecting real learners or school records.
+3. Implement trustworthy analytics only from persisted, validated events.
+4. Add optional teacher-controlled AI assistance with transparent provenance and human review.
+5. Complete security, accessibility, performance, responsive and end-to-end acceptance.
+6. Provision isolated backend infrastructure only when the product organization boundary is ready.
+7. Remove the reference-drop folder in a dedicated final cleanup change after the product is complete and the reference is no longer needed.
