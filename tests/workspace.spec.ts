@@ -27,21 +27,45 @@ test.describe("workspace overview", () => {
   });
 });
 
-test.describe("assessment details form", () => {
-  test("validates required fields without pretending to save", async ({ page }) => {
+test.describe("assessment authoring", () => {
+  test("validates details, builds questions and saves a tab-local draft", async ({ page }) => {
     await page.goto("/assessments/new");
     await expect(page.getByRole("heading", { name: "Create an assessment" })).toBeVisible();
 
-    await page.getByRole("button", { name: "Validate details" }).click();
+    await page.getByRole("button", { name: "Continue to questions" }).click();
     await expect(page.getByRole("status")).toContainText("Add a title, subject and learner group");
 
     await page.getByLabel("Assessment title").fill("Forces and motion — unit check");
     await page.getByLabel("Subject").selectOption("Physics");
     await page.getByLabel("Learner group").selectOption("Grade 11");
     await page.getByLabel("Learning context").fill("Check conceptual understanding of Newton's laws.");
-    await page.getByRole("button", { name: "Validate details" }).click();
+    await page.getByRole("button", { name: "Continue to questions" }).click();
 
-    await expect(page.getByRole("status")).toContainText("Your details are valid.");
-    await expect(page.getByRole("status")).toContainText("Saving is not available");
+    await expect(page).toHaveURL(/\/assessments\/new\/questions$/);
+    await expect(page.getByRole("heading", { name: "Build your questions" })).toBeVisible();
+    await expect(page.getByText("Forces and motion — unit check")).toBeVisible();
+
+    await page.getByLabel("Question prompt").fill("Which force causes an object to accelerate toward Earth?");
+    await page.getByLabel("Option 1 for question 1").fill("Gravity");
+    await page.getByLabel("Option 2 for question 1").fill("Friction");
+    await page.getByLabel("Option 3 for question 1").fill("Magnetism");
+    await page.getByLabel("Option 4 for question 1").fill("Air resistance");
+    await page.getByRole("button", { name: "Validate question set" }).click();
+    await expect(page.getByRole("status")).toContainText("Question set validated locally");
+    await expect(page.getByRole("status")).toContainText("not connected yet");
+
+    await page.getByRole("button", { name: "+ Add question" }).click();
+    await expect(page.locator(".question-card")).toHaveCount(2);
+    await page.getByRole("button", { name: "Remove question 2" }).click();
+    await expect(page.locator(".question-card")).toHaveCount(1);
+
+    await page.getByRole("button", { name: "Save local draft" }).click();
+    await expect(page.getByRole("status")).toContainText("Draft saved in this browser tab");
+  });
+
+  test("explains when the question builder has no tab-local draft", async ({ page }) => {
+    await page.goto("/assessments/new/questions");
+    await expect(page.getByText("Draft not found")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Return to assessment details" })).toBeVisible();
   });
 });
