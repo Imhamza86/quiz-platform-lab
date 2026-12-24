@@ -49,7 +49,6 @@ export function Dashboard(){
  function resetLayout(){setWidgets(initialWidgets);setHidden([]);try{localStorage.removeItem("assessment-workspace:layout:v2")}catch{}}
  function moveWidget(id:WidgetId,delta:number){setWidgets(current=>{const from=current.indexOf(id),to=Math.max(0,Math.min(current.length-1,from+delta));if(from<0)return current;const next=[...current];next.splice(from,1);next.splice(to,0,id);return next})}
  function onDrop(event:DragEvent<HTMLElement>,target:WidgetId){event.preventDefault();const source=dragging;if(!source||source===target)return;setWidgets(current=>{const next=[...current],a=next.indexOf(source),b=next.indexOf(target);next.splice(a,1);next.splice(b,0,source);return next});setDragging(null)}
- function toggleWidget(id:WidgetId){setHidden(current=>current.includes(id)?current.filter(x=>x!==id):current)}
  const shown=widgets.filter(id=>!hidden.includes(id));
  return <div className="app-shell">
   <aside className="sidebar">
