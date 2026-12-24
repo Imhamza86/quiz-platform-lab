@@ -44,25 +44,32 @@ export function QuestionBuilder() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = window.sessionStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        setError("There is no assessment draft in this browser tab yet. Start with the assessment details first.");
-        setReady(true);
-        return;
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      try {
+        const raw = window.sessionStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          setError("There is no assessment draft in this browser tab yet. Start with the assessment details first.");
+          setReady(true);
+          return;
+        }
+        const parsed = JSON.parse(raw) as Draft;
+        if (!parsed.title || !parsed.subject || !parsed.group) {
+          setError("The saved assessment details are incomplete. Return to the details step and try again.");
+          setReady(true);
+          return;
+        }
+        setDraft(parsed);
+        setQuestions(parsed.questions?.length ? parsed.questions : [makeQuestion()]);
+      } catch {
+        setError("The temporary draft could not be read. Return to the details step to start again.");
       }
-      const parsed = JSON.parse(raw) as Draft;
-      if (!parsed.title || !parsed.subject || !parsed.group) {
-        setError("The saved assessment details are incomplete. Return to the details step and try again.");
-        setReady(true);
-        return;
-      }
-      setDraft(parsed);
-      setQuestions(parsed.questions?.length ? parsed.questions : [makeQuestion()]);
-    } catch {
-      setError("The temporary draft could not be read. Return to the details step to start again.");
-    }
-    setReady(true);
+      setReady(true);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   function updateQuestion(id: string, patch: Partial<Question>) {
