@@ -57,7 +57,7 @@ export function Dashboard(){
    <div className="workspace-switcher"><span className="workspace-avatar">N</span><span><strong>Northfield Academy</strong><small>Demo workspace</small></span><span className="switcher-chevron">⌄</span></div>
    <div className="nav-label">WORKSPACE</div>
    <nav className="primary-nav" aria-label="Main navigation">
-    <a className="nav-link active" href="#overview"><Icon name="grid"/>Overview</a><Link className="nav-link" href="/assessments"><Icon name="book"/>Assessments</Link><a className="nav-link" href="#question-bank"><Icon name="layers"/>Question bank</a><a className="nav-link" href="#insights"><Icon name="chart"/>Insights</a>
+    <a className="nav-link active" href="#overview"><Icon name="grid"/>Overview</a><Link className="nav-link" href="/assessments"><Icon name="book"/>Assessments</Link><Link className="nav-link" href="/question-bank"><Icon name="layers"/>Question bank</Link><a className="nav-link" href="#insights"><Icon name="chart"/>Insights</a>
    </nav>
    <div className="sidebar-bottom"><div className="privacy-note"><span className="privacy-dot"/><div><strong>Preview environment</strong><small>Sample data only. No learner records.</small></div></div><a className="nav-link muted" href="#about"><Icon name="settings"/>Workspace settings</a><div className="profile-row"><div className="profile-avatar">ED</div><div><strong>Educator demo</strong><small>Preview account</small></div><span className="profile-menu">···</span></div></div>
   </aside>
