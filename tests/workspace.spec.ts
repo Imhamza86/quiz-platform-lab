@@ -128,3 +128,32 @@ test.describe("dashboard customization and motion", () => {
     await expect(page.getByRole("heading", { name: "Class score distribution" })).toBeVisible();
   });
 });
+
+test.describe("session planning and honest empty states", () => {
+  test("plans a local session from a saved assessment", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("assessment-workspace:assessments:v1", JSON.stringify([
+        { id: "AS-LOCAL-1", title: "Energy transfer checkpoint", subject: "Science", group: "Grade 9", questions: [] }
+      ]));
+    });
+    await page.goto("/sessions");
+    await expect(page.getByRole("heading", { name: "Session planning" })).toBeVisible();
+    await expect(page.getByText("not a live broadcast")).toBeVisible();
+    await page.getByLabel("Planned start").fill("2027-01-15T09:30");
+    await page.getByLabel("Duration").selectOption("60");
+    await page.getByLabel("Learner instructions").fill("Bring your notes and read each prompt carefully.");
+    await page.getByRole("button", { name: "Save session plan" }).click();
+    await expect(page.getByRole("status")).toContainText("not been sent to learners");
+    await expect(page.getByRole("heading", { name: "Energy transfer checkpoint" })).toBeVisible();
+    await expect(page.getByText("60 MINUTES")).toBeVisible();
+  });
+
+  test("does not invent submissions or analytics before learner results exist", async ({ page }) => {
+    await page.goto("/review");
+    await expect(page.getByRole("heading", { name: "No submissions to review" })).toBeVisible();
+    await expect(page.getByText("No example learner records are being presented as real submissions.")).toBeVisible();
+    await page.goto("/insights");
+    await expect(page.getByRole("heading", { name: "Insights will appear when results exist" })).toBeVisible();
+    await expect(page.getByText("No learner attempts or verified results have been recorded in this workspace.")).toBeVisible();
+  });
+});
