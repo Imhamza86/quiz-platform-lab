@@ -77,6 +77,29 @@ export function QuestionBuilder() {
     setMessage("");
   }
 
+  function addOption(question: Question) {
+    if (question.options.length >= 6) { setMessage("A multiple-choice question can have up to six options."); return; }
+    updateQuestion(question.id, { options: [...question.options, ""] });
+  }
+
+  function removeOption(question: Question, index: number) {
+    if (question.options.length <= 2) { setMessage("Keep at least two answer options."); return; }
+    const options = question.options.filter((_, optionIndex) => optionIndex !== index);
+    const correctIndex = question.correctIndex === index ? 0 : question.correctIndex > index ? question.correctIndex - 1 : question.correctIndex;
+    updateQuestion(question.id, { options, correctIndex });
+  }
+
+  function duplicateQuestion(question: Question) {
+    const copy = { ...question, id: `q-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, options: [...question.options] };
+    setQuestions(current => { const index = current.findIndex(item => item.id === question.id); const next = [...current]; next.splice(index + 1, 0, copy); return next; });
+    setMessage("");
+  }
+
+  function moveQuestion(question: Question, direction: -1 | 1) {
+    setQuestions(current => { const index = current.findIndex(item => item.id === question.id), target = index + direction; if (target < 0 || target >= current.length) return current; const next = [...current]; [next[index], next[target]] = [next[target], next[index]]; return next; });
+    setMessage("");
+  }
+
   function updateOption(question: Question, index: number, value: string) {
     const options = [...question.options];
     options[index] = value;
@@ -178,14 +201,14 @@ export function QuestionBuilder() {
               <div className="question-card-actions">
                 <label className="question-type-field">Type <select aria-label={`Question type for question ${index + 1}`} value={question.type} onChange={(event) => updateQuestion(question.id, { type: event.target.value as Question["type"] })}><option value="multiple_choice">Multiple choice</option><option value="short_answer">Short answer</option></select></label>
                 <label className="points-field">Marks <input aria-label={`Marks for question ${index + 1}`} type="number" min="1" max="100" value={question.points} onChange={(event) => updateQuestion(question.id, { points: Number(event.target.value) })} /></label>
-                <button className="remove-question" type="button" aria-label={`Remove question ${index + 1}`} onClick={() => { setQuestions((current) => current.filter((item) => item.id !== question.id)); setMessage(""); }}>Remove</button>
+                <button className="remove-question" type="button" onClick={() => moveQuestion(question, -1)} disabled={index===0} aria-label={`Move question ${index + 1} up`}>↑</button>\n                <button className="remove-question" type="button" onClick={() => moveQuestion(question, 1)} disabled={index===questions.length-1} aria-label={`Move question ${index + 1} down`}>↓</button>\n                <button className="remove-question" type="button" onClick={() => duplicateQuestion(question)}>Duplicate</button>\n                <button className="remove-question" type="button" aria-label={`Remove question ${index + 1}`} onClick={() => { setQuestions((current) => current.filter((item) => item.id !== question.id)); setMessage(""); }}>Remove</button>
               </div>
             </div>
             <label className="field-label" htmlFor={`prompt-${question.id}`}>Question prompt <span>Required</span></label>
             <textarea id={`prompt-${question.id}`} className="form-input form-textarea question-prompt" rows={3} maxLength={800} value={question.prompt} onChange={(event) => updateQuestion(question.id, { prompt: event.target.value })} placeholder="Write a clear, focused question…" />
             {question.type === "multiple_choice" ? (
               <>
-                <div className="options-heading"><strong>Answer options</strong><span>Select the correct answer</span></div>
+                <div className="options-heading"><strong>Answer options</strong><span>Select the correct answer</span><button className="text-action" type="button" onClick={() => addOption(question)}>＋ Add option</button></div>
                 <div className="option-list">
                   {question.options.map((option, optionIndex) => (
                     <div className={question.correctIndex === optionIndex ? "option-row correct" : "option-row"} key={optionIndex}>
@@ -194,7 +217,7 @@ export function QuestionBuilder() {
                         <span>{String.fromCharCode(65 + optionIndex)}</span>
                       </label>
                       <input className="form-input option-input" aria-label={`Option ${optionIndex + 1} for question ${index + 1}`} value={option} maxLength={240} onChange={(event) => updateOption(question, optionIndex, event.target.value)} placeholder={`Option ${String.fromCharCode(65 + optionIndex)}`} />
-                      {question.correctIndex === optionIndex && <span className="correct-label">Correct</span>}
+                      {question.correctIndex === optionIndex && <span className="correct-label">Correct</span>}\n                      <button className="remove-question option-remove" type="button" disabled={question.options.length<=2} aria-label={`Remove option ${optionIndex + 1} from question ${index + 1}`} onClick={() => removeOption(question, optionIndex)}>×</button>
                     </div>
                   ))}
                 </div>
