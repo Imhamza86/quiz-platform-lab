@@ -5,7 +5,7 @@ test.describe("workspace overview", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Good morning, educator." })).toBeVisible();
     await expect(page.getByText("Prototype · sample data")).toBeVisible();
-    await expect(page.getByText("not connected to a database")).toBeVisible();
+    await expect(page.getByText("Illustrative", { exact: true }).first()).toBeVisible();
   });
 
   test("filters and searches the illustrative assessment list", async ({ page }) => {
@@ -66,7 +66,29 @@ test.describe("assessment authoring", () => {
     await expect(page.getByRole("status")).toContainText("Draft saved in this browser tab");
   });
 
-  test("explains when the question builder has no tab-local draft", async ({ page }) => {
+
+  test("saves a validated assessment to the local library and opens its private preview", async ({ page }) => {
+    await page.goto("/assessments/new");
+    await page.getByLabel("Assessment title").fill("Energy transfer checkpoint");
+    await page.getByLabel("Subject").selectOption("Science");
+    await page.getByLabel("Learner group").selectOption("Grade 9");
+    await page.getByRole("button", { name: "Continue to questions" }).click();
+    await page.getByLabel("Question prompt").fill("Which process transfers heat through a vacuum?");
+    await page.getByLabel("Option 1 for question 1").fill("Radiation");
+    await page.getByLabel("Option 2 for question 1").fill("Conduction");
+    await page.getByLabel("Option 3 for question 1").fill("Convection");
+    await page.getByRole("button", { name: "Save assessment" }).click();
+
+    await expect(page).toHaveURL(/\/?created=/);
+    await expect(page.locator(".assessment-row").filter({ hasText: "Energy transfer checkpoint" })).toBeVisible();
+    await page.getByRole("link", { name: "Assessments" }).click();
+    await expect(page.getByRole("heading", { name: "Assessments", exact: true })).toBeVisible();
+    await page.getByRole("link", { name: "Open assessment" }).click();
+    await expect(page.getByRole("heading", { name: "Energy transfer checkpoint" })).toBeVisible();
+    await expect(page.getByText("Which process transfers heat through a vacuum?")).toBeVisible();
+    await expect(page.getByText("Radiation")).toBeVisible();
+  });
+\n  test("explains when the question builder has no tab-local draft", async ({ page }) => {
     await page.goto("/assessments/new/questions");
     await expect(page.getByText("Draft not found")).toBeVisible();
     await expect(page.getByRole("link", { name: "Return to assessment details" })).toBeVisible();
