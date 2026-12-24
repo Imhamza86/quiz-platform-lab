@@ -9,9 +9,10 @@
 - Next.js App Router + TypeScript foundation.
 - Responsive educator workspace overview with clearly labelled illustrative/sample data.
 - Assessment list search and status filters (client-side prototype behavior).
-- Initial assessment-details form with client-side validation.
+- Two-step assessment authoring: details form plus a multiple-choice question builder with option editing, correct-answer selection, marks, add/remove controls and local validation.
+- Temporary draft transfer and saving in browser session storage only; no backend persistence.
 - Accessible labels, keyboard focus states, reduced-motion handling and mobile layouts.
-- GitHub Actions workflow for typecheck, lint and production build (passing on the current implementation commit).
+- GitHub Actions workflow for typecheck, lint, production build and Playwright browser smoke tests; full pipeline validation is pending for the latest authoring-flow changes.
 - Editable Figma desktop screens for the workspace overview and assessment-authoring form ([design file](https://www.figma.com/design/uet4R6tzL8ZrVpeKeu3j52); [design notes](design/FIGMA-DESIGN.md)).
 - Environment-variable template with no credentials.
 
