@@ -50,12 +50,15 @@ test.describe("assessment authoring", () => {
     await page.getByLabel("Option 2 for question 1").fill("Friction");
     await page.getByLabel("Option 3 for question 1").fill("Magnetism");
     await page.getByLabel("Option 4 for question 1").fill("Air resistance");
+    await page.getByRole("button", { name: "+ Add question" }).click();
+    await expect(page.locator(".question-card")).toHaveCount(2);
+    await page.getByLabel("Question type for question 2").selectOption("short_answer");
+    await page.getByLabel("Question prompt").nth(1).fill("Explain why objects fall toward Earth.");
+    await page.getByLabel("Expected answer / marking guidance").fill("The answer should explain gravitational attraction between masses.");
     await page.getByRole("button", { name: "Validate question set" }).click();
     await expect(page.getByRole("status")).toContainText("Question set validated locally");
     await expect(page.getByRole("status")).toContainText("not connected yet");
 
-    await page.getByRole("button", { name: "+ Add question" }).click();
-    await expect(page.locator(".question-card")).toHaveCount(2);
     await page.getByRole("button", { name: "Remove question 2" }).click();
     await expect(page.locator(".question-card")).toHaveCount(1);
 
