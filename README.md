@@ -39,7 +39,7 @@ The product prioritizes dependable learner submissions, transparent teacher-led 
 
 ## Current prototype
 
-The first implementation milestone includes a responsive workspace overview, an illustrative assessment list with working local search/status filters, and a two-step authoring flow: assessment details followed by a question builder supporting multiple-choice and short-answer items, option editing, correct-answer selection, marks, add/remove controls and local validation. Drafts are kept in the current browser tab only. All sample metrics and records are illustrative; no server-side data is persisted and no backend is connected. The matching editable Figma file contains desktop overview and assessment-authoring pages.
+The current browser-side prototype includes an animated, customizable educator dashboard; assessment details and question authoring; multiple-choice and short-answer questions; editable answer options, duplication and ordering; local assessment saving; an assessment library and private author preview; and a question bank generated from saved work. Dashboard layout and authored assessments are stored in this browser only. Sample metrics and learner identities are illustrative. No server, learner delivery, real analytics, grading service or AI inference is connected. The matching editable Figma file contains desktop overview and assessment-authoring pages.
 
 ## Architecture direction
 
