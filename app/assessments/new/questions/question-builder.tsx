@@ -97,6 +97,30 @@ export function QuestionBuilder() {
     }
   }
 
+  function publishAssessment() {
+    if (!draft) return;
+    const incomplete = questions.findIndex((question) => {
+      if (!question.prompt.trim() || question.points < 1) return true;
+      if (question.type === "short_answer") return !question.expectedAnswer.trim();
+      return question.options.filter((option) => option.trim()).length < 2 || !question.options[question.correctIndex]?.trim();
+    });
+    if (questions.length === 0 || incomplete !== -1) {
+      setMessage(questions.length === 0 ? "Add at least one question before saving this assessment." : `Question ${incomplete + 1} is incomplete. Add its prompt, valid answers and marks.`);
+      return;
+    }
+    try {
+      const key = "assessment-workspace:assessments:v1";
+      const existing = JSON.parse(window.localStorage.getItem(key) || "[]") as Array<Record<string, unknown>>;
+      const id = `AS-${Date.now().toString(36).toUpperCase()}`;
+      const record = { ...draft, id, questions, status: "Draft", createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), totalPoints: questions.reduce((sum, question) => sum + question.points, 0) };
+      window.localStorage.setItem(key, JSON.stringify([record, ...existing]));
+      window.sessionStorage.removeItem(STORAGE_KEY);
+      window.location.assign(`/?created=${encodeURIComponent(id)}`);
+    } catch {
+      setMessage("Could not save this assessment in browser storage. Check available storage and try again.");
+    }
+  }
+
   function validateQuestions() {
     const incomplete = questions.findIndex((question) => {
       const filledOptions = question.options.filter((option) => option.trim());
@@ -188,10 +212,10 @@ export function QuestionBuilder() {
 
       <div className="question-actions">
         <Link className="secondary-button" href="/assessments/new">Back to details</Link>
-        <div><button className="secondary-button" type="button" onClick={saveDraft}>Save local draft</button><button className="primary-button" type="button" onClick={validateQuestions}>Validate question set →</button></div>
+        <div><button className="secondary-button" type="button" onClick={saveDraft}>Save local draft</button><button className="secondary-button" type="button" onClick={validateQuestions}>Validate question set</button><button className="primary-button" type="button" onClick={publishAssessment}>Save assessment →</button></div>
       </div>
       {message && <p className="form-message" role="status">{message}</p>}
-      <p className="question-boundary">This step is a local prototype. Correct-answer selection and validation work in the browser, but no grading, publishing, learner delivery or durable database write exists yet.</p>
+      <p className="question-boundary">Saving stores this assessment in this browser only. It is not published to learners and is not synced to a server.</p>
     </div>
   );
 }
