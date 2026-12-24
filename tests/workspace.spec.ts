@@ -139,6 +139,7 @@ test.describe("session planning and honest empty states", () => {
     await page.goto("/sessions");
     await expect(page.getByRole("heading", { name: "Session planning" })).toBeVisible();
     await expect(page.getByText("not a live broadcast")).toBeVisible();
+    await expect(page.getByLabel("Assessment")).toHaveValue("AS-LOCAL-1");
     await page.getByLabel("Planned start").fill("2027-01-15T09:30");
     await page.getByLabel("Duration").selectOption("60");
     await page.getByLabel("Learner instructions").fill("Bring your notes and read each prompt carefully.");
