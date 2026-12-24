@@ -29,6 +29,7 @@ The product prioritizes dependable learner submissions, transparent teacher-led 
 
 ### Implementation
 - [Implementation status](IMPLEMENTATION-STATUS.md)
+- [Editable Figma interface design](design/FIGMA-DESIGN.md)
 - app/ — Next.js App Router routes and global styles.
 - components/ — reusable product interface.
 - .github/workflows/ci.yml — typecheck, lint and production build checks.
@@ -36,7 +37,7 @@ The product prioritizes dependable learner submissions, transparent teacher-led 
 
 ## Current prototype
 
-The first implementation milestone includes a responsive workspace overview, an illustrative assessment list with working local search/status filters, and an assessment-details form with browser-side validation. All sample metrics and records are explicitly illustrative. No data is persisted and no backend is connected.
+The first implementation milestone includes a responsive workspace overview, an illustrative assessment list with working local search/status filters, and an assessment-details form with browser-side validation. All sample metrics and records are explicitly illustrative. No data is persisted and no backend is connected. The matching editable Figma file contains desktop overview and assessment-authoring pages.
 
 ## Architecture direction
 
