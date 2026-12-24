@@ -2,7 +2,7 @@
 
 **Working label:** Assessment Workspace (temporary descriptor, not a final product name)  
 **Milestone:** Foundation UI prototype  
-**Status:** GitHub Actions typecheck, lint, production build and Playwright browser tests all pass on commit `96cc46b`. A Vercel preview deployment is READY from application commit `52811bf`.
+**Status:** Foundation UI prototype implemented. CI passed on the previous application/documentation revision; the latest documentation commit is awaiting its own CI result. A protected Vercel preview is READY.
 
 ## What exists in this milestone
 
@@ -36,4 +36,4 @@ The dashboard records are illustrative and must never be interpreted as real lea
 
 ## Validation status
 
-The latest branch commit has passed GitHub Actions typecheck, lint, production build and Playwright browser smoke tests. The app code is deployed to a READY Vercel preview: https://assessment-workspace-g5qes0k53-imhamza86.vercel.app. Deployment Protection (Vercel team sign-in) remains enabled. The preview contains the same application source as commit `52811bf`; later changes are documentation-only. No production deployment has been made.
+The last verified CI run passed on commit `bdbef761b5abe627cc01779b4ace515adf4a48bf`; the latest documentation-only commit should be checked separately before treating the branch head as validated. A READY protected Vercel preview was reported at https://assessment-workspace-lab-git-implementation-fo-6e0717-imhamza86.vercel.app. Deployment Protection (Vercel team sign-in) remains enabled. The preview reflects the application source, not later documentation-only updates. No production deployment has been made.
