@@ -2,7 +2,7 @@
 
 **Working label:** Assessment Workspace (temporary descriptor; final product name undecided)  
 **Current milestone:** Animated educator workspace with local authoring, library, question bank and session planning  
-**Status:** Browser-side product prototype expanded. Latest full-stack-free validation is being run against the current branch head.
+**Status:** Browser-side product prototype expanded. Latest verified validation passed on commit `89f21000992b74720fc35a15388e4383db359a3c`.
 
 ## Delivered
 
