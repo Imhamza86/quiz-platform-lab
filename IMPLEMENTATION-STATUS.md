@@ -2,7 +2,7 @@
 
 **Working label:** Assessment Workspace (temporary descriptor, not a final product name)  
 **Milestone:** Foundation UI prototype  
-**Status:** Source scaffold committed; GitHub Actions typecheck, lint and production build all pass on commit `60dd763`. A Vercel preview deployment is READY from commit `60dd763`.
+**Status:** GitHub Actions typecheck, lint, production build and Playwright browser tests all pass on commit `c1fc168`. A Vercel preview deployment is READY from application commit `52811bf`.
 
 ## What exists in this milestone
 
@@ -30,10 +30,10 @@ The dashboard records are illustrative and must never be interpreted as real lea
 ## Infrastructure decisions
 
 - GitHub remains the source of truth.
-- Vercel is the preferred deployment target for this Next.js app, after a successful CI build and project linking.
+- Vercel is the linked deployment target for this Next.js app. The current protected preview is ready; production remains undeployed.
 - Netlify has no existing site for this repository; a second hosting target is not needed for the first milestone.
-- The only visible Supabase project in the connected account is Attendly, which is treated as unrelated and left untouched. A dedicated project must be provisioned before database/auth work begins.
+- The only visible Supabase project in the connected account is Attendly, which is treated as unrelated and left untouched. A dedicated project must be provisioned before database/auth work begins. See [the Supabase integration plan](supabase/README.md).
 
 ## Validation status
 
-Do not describe the application as build-verified until the GitHub Actions workflow reports success. A Vercel project is linked to this repository. The implementation branch has a READY preview deployment: https://assessment-workspace-46q9k6all-imhamza86.vercel.app. Deployment Protection (Vercel team sign-in) remains enabled. No production deployment has been made.
+The current implementation commit has passed GitHub Actions typecheck, lint, production build and Playwright browser smoke tests. The app code is deployed to a READY Vercel preview: https://assessment-workspace-g5qes0k53-imhamza86.vercel.app. Deployment Protection (Vercel team sign-in) remains enabled. The preview contains the same application source as commit `52811bf`; later changes are documentation-only. No production deployment has been made.
