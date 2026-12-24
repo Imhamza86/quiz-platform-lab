@@ -88,7 +88,8 @@ test.describe("assessment authoring", () => {
     await expect(page.getByText("Which process transfers heat through a vacuum?")).toBeVisible();
     await expect(page.getByText("Radiation")).toBeVisible();
   });
-\n  test("explains when the question builder has no tab-local draft", async ({ page }) => {
+
+  test("explains when the question builder has no tab-local draft", async ({ page }) => {
     await page.goto("/assessments/new/questions");
     await expect(page.getByText("Draft not found")).toBeVisible();
     await expect(page.getByRole("link", { name: "Return to assessment details" })).toBeVisible();
