@@ -159,3 +159,18 @@
 .question-card-actions .remove-question:disabled{opacity:.3;cursor:not-allowed}
 .question-card-actions .remove-question{min-height:28px;padding:0 8px}
 @media(max-width:560px){.question-card-actions{flex-wrap:wrap;justify-content:flex-start}.option-row{gap:6px}.correct-label{display:none}}
+
+.bank-shell{margin-top:24px}.bank-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:15px}.bank-toolbar .library-search{max-width:520px}
+.bank-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.bank-summary>div{display:grid;gap:4px;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.bank-summary strong{font:700 20px Manrope;color:#30495c}.bank-summary span{font-size:9px;color:#8d9aa5}
+.bank-filters{display:flex;gap:5px;margin:0 0 14px;padding:5px;background:#edf2f1;border-radius:7px;width:max-content;max-width:100%}
+.bank-list{display:grid;gap:11px}.bank-card{padding:17px 19px;background:#fff;border:1px solid var(--line);border-radius:9px;transition:box-shadow .2s,transform .2s}.bank-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(28,43,61,.05)}
+.bank-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.bank-type{font-size:8px;letter-spacing:1px;color:#8b9a9d;font-weight:700}
+.bank-card>h2{font-size:14px;line-height:1.55;margin:13px 0}
+.bank-answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bank-answer{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #edf0f1;border-radius:6px;color:#657687;font-size:10px}
+.bank-answer>span{width:21px;height:21px;display:grid;place-items:center;border-radius:5px;background:#f2f5f5;font-size:9px;font-weight:700}
+.bank-answer.correct{border-color:#c6ded4;background:#f3f8f5;color:#3d7467}.bank-answer.correct>span{background:#deeee7;color:#347c6e}.bank-answer b{margin-left:auto;font-size:8px;color:#4a8c79}
+.bank-guidance{font-size:10px;line-height:1.6;color:#627687;background:#f7f9f8;padding:11px;border-radius:6px}
+.bank-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:10px;border-top:1px solid #f0f2f3;font-size:9px;color:#929da7}.bank-card-footer a{color:#4a877d;font-weight:600}.bank-card-footer .text-action{margin:0;padding:4px}
+@media(max-width:600px){.bank-toolbar{align-items:stretch;flex-direction:column}.bank-toolbar .library-search{max-width:none}.bank-answer-grid{grid-template-columns:1fr}.bank-card{padding:14px}.bank-type{font-size:7px}}
