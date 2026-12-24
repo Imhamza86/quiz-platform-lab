@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { SessionPlanner } from "@/components/session-planner";
+export default function SessionsPage(){return <main className="form-page"><header className="form-topbar"><Link href="/" className="form-brand"><span className="brand-symbol">a<span>.</span></span><span>ASSESSMENT WORKSPACE</span></Link><span className="preview-pill"><span/>Local planning only</span></header><div className="form-content library-content"><Link href="/" className="back-link">← Back to overview</Link><div className="eyebrow">DELIVERY WORKSPACE <span className="eyebrow-line"/></div><h1>Session planning</h1><p className="form-intro">Prepare assessment sessions before learner delivery is enabled.</p><SessionPlanner/></div></main>}
