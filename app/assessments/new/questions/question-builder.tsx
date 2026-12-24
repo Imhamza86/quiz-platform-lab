@@ -220,7 +220,8 @@ export function QuestionBuilder() {
                         <span>{String.fromCharCode(65 + optionIndex)}</span>
                       </label>
                       <input className="form-input option-input" aria-label={`Option ${optionIndex + 1} for question ${index + 1}`} value={option} maxLength={240} onChange={(event) => updateOption(question, optionIndex, event.target.value)} placeholder={`Option ${String.fromCharCode(65 + optionIndex)}`} />
-                      {question.correctIndex === optionIndex && <span className="correct-label">Correct</span>}\n                      <button className="remove-question option-remove" type="button" disabled={question.options.length<=2} aria-label={`Remove option ${optionIndex + 1} from question ${index + 1}`} onClick={() => removeOption(question, optionIndex)}>×</button>
+                      {question.correctIndex === optionIndex && <span className="correct-label">Correct</span>}
+                      <button className="remove-question option-remove" type="button" disabled={question.options.length<=2} aria-label={`Remove option ${optionIndex + 1} from question ${index + 1}`} onClick={() => removeOption(question, optionIndex)}>×</button>
                     </div>
                   ))}
                 </div>
