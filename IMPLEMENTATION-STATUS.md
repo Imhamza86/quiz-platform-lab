@@ -2,7 +2,7 @@
 
 **Working label:** Assessment Workspace (temporary descriptor, not a final product name)  
 **Milestone:** Foundation UI prototype  
-**Status:** Source scaffold committed; GitHub Actions typecheck, lint and production build all pass on commit `60dd763`. A Vercel preview build is in progress.
+**Status:** Source scaffold committed; GitHub Actions typecheck, lint and production build all pass on commit `60dd763`. A Vercel preview deployment is READY from commit `60dd763`.
 
 ## What exists in this milestone
 
@@ -35,4 +35,4 @@ The dashboard records are illustrative and must never be interpreted as real lea
 
 ## Validation status
 
-Do not describe the application as build-verified until the GitHub Actions workflow reports success. A Vercel project is linked to this repository. A preview build is being tested from the implementation branch; no production deployment is intended or claimed.
+Do not describe the application as build-verified until the GitHub Actions workflow reports success. A Vercel project is linked to this repository. The implementation branch has a READY preview deployment: https://assessment-workspace-46q9k6all-imhamza86.vercel.app. Deployment Protection (Vercel team sign-in) remains enabled. No production deployment has been made.
