@@ -14,9 +14,11 @@ type Draft = {
 
 type Question = {
   id: string;
+  type: "multiple_choice" | "short_answer";
   prompt: string;
   options: string[];
   correctIndex: number;
+  expectedAnswer: string;
   points: number;
 };
 
@@ -25,9 +27,11 @@ const STORAGE_KEY = "assessment-workspace:draft";
 function makeQuestion(): Question {
   return {
     id: `q-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    type: "multiple_choice",
     prompt: "",
     options: ["", "", "", ""],
     correctIndex: 0,
+    expectedAnswer: "",
     points: 1
   };
 }
@@ -89,8 +93,9 @@ export function QuestionBuilder() {
   function validateQuestions() {
     const incomplete = questions.findIndex((question) => {
       const filledOptions = question.options.filter((option) => option.trim());
-      return !question.prompt.trim() || filledOptions.length < 2 ||
-        !question.options[question.correctIndex]?.trim() || question.points < 1;
+      const invalidBase = !question.prompt.trim() || question.points < 1;
+      if (question.type === "short_answer") return invalidBase || !question.expectedAnswer.trim();
+      return invalidBase || filledOptions.length < 2 || !question.options[question.correctIndex]?.trim();
     });
     if (questions.length === 0) {
       setMessage("Add at least one question before validating the assessment.");
@@ -130,7 +135,7 @@ export function QuestionBuilder() {
       </section>
 
       <div className="question-builder-heading">
-        <div><h2>Questions <span>{questions.length}</span></h2><p>Multiple choice · one correct answer per question</p></div>
+        <div><h2>Questions <span>{questions.length}</span></h2><p>Multiple choice and short-answer questions</p></div>
         <button className="secondary-button" type="button" onClick={() => { setQuestions((current) => [...current, makeQuestion()]); setMessage(""); }}>+ Add question</button>
       </div>
 
@@ -140,25 +145,35 @@ export function QuestionBuilder() {
             <div className="question-card-top">
               <div className="question-number">QUESTION {String(index + 1).padStart(2, "0")}</div>
               <div className="question-card-actions">
+                <label className="question-type-field">Type <select aria-label={`Question type for question ${index + 1}`} value={question.type} onChange={(event) => updateQuestion(question.id, { type: event.target.value as Question["type"] })}><option value="multiple_choice">Multiple choice</option><option value="short_answer">Short answer</option></select></label>
                 <label className="points-field">Marks <input aria-label={`Marks for question ${index + 1}`} type="number" min="1" max="100" value={question.points} onChange={(event) => updateQuestion(question.id, { points: Number(event.target.value) })} /></label>
                 <button className="remove-question" type="button" aria-label={`Remove question ${index + 1}`} onClick={() => { setQuestions((current) => current.filter((item) => item.id !== question.id)); setMessage(""); }}>Remove</button>
               </div>
             </div>
             <label className="field-label" htmlFor={`prompt-${question.id}`}>Question prompt <span>Required</span></label>
             <textarea id={`prompt-${question.id}`} className="form-input form-textarea question-prompt" rows={3} maxLength={800} value={question.prompt} onChange={(event) => updateQuestion(question.id, { prompt: event.target.value })} placeholder="Write a clear, focused question…" />
-            <div className="options-heading"><strong>Answer options</strong><span>Select the correct answer</span></div>
-            <div className="option-list">
-              {question.options.map((option, optionIndex) => (
-                <div className={question.correctIndex === optionIndex ? "option-row correct" : "option-row"} key={optionIndex}>
-                  <label className="correct-selector" aria-label={`Mark option ${optionIndex + 1} as correct`}>
-                    <input type="radio" name={`correct-${question.id}`} checked={question.correctIndex === optionIndex} onChange={() => updateQuestion(question.id, { correctIndex: optionIndex })} />
-                    <span>{String.fromCharCode(65 + optionIndex)}</span>
-                  </label>
-                  <input className="form-input option-input" aria-label={`Option ${optionIndex + 1} for question ${index + 1}`} value={option} maxLength={240} onChange={(event) => updateOption(question, optionIndex, event.target.value)} placeholder={`Option ${String.fromCharCode(65 + optionIndex)}`} />
-                  {question.correctIndex === optionIndex && <span className="correct-label">Correct</span>}
+            {question.type === "multiple_choice" ? (
+              <>
+                <div className="options-heading"><strong>Answer options</strong><span>Select the correct answer</span></div>
+                <div className="option-list">
+                  {question.options.map((option, optionIndex) => (
+                    <div className={question.correctIndex === optionIndex ? "option-row correct" : "option-row"} key={optionIndex}>
+                      <label className="correct-selector" aria-label={`Mark option ${optionIndex + 1} as correct`}>
+                        <input type="radio" name={`correct-${question.id}`} checked={question.correctIndex === optionIndex} onChange={() => updateQuestion(question.id, { correctIndex: optionIndex })} />
+                        <span>{String.fromCharCode(65 + optionIndex)}</span>
+                      </label>
+                      <input className="form-input option-input" aria-label={`Option ${optionIndex + 1} for question ${index + 1}`} value={option} maxLength={240} onChange={(event) => updateOption(question, optionIndex, event.target.value)} placeholder={`Option ${String.fromCharCode(65 + optionIndex)}`} />
+                      {question.correctIndex === optionIndex && <span className="correct-label">Correct</span>}
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </>
+            ) : (
+              <div className="short-answer-guidance">
+                <label className="field-label" htmlFor={`guidance-${question.id}`}>Expected answer / marking guidance <span>Required</span></label>
+                <textarea id={`guidance-${question.id}`} className="form-input form-textarea" rows={3} maxLength={600} value={question.expectedAnswer} onChange={(event) => updateQuestion(question.id, { expectedAnswer: event.target.value })} placeholder="Describe the key points a good answer should include…" />
+              </div>
+            )}
           </section>
         ))}
         {questions.length === 0 && <div className="empty-state"><strong>No questions yet</strong><span>Add your first question to begin.</span></div>}
