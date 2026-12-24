@@ -2,7 +2,7 @@
 
 > Research, product design and implementation lab for an original assessment product.
 
-**Current phase:** Foundation UI prototype implemented; GitHub Actions checks pass; Vercel preview is ready. [Open the protected preview](https://assessment-workspace-46q9k6all-imhamza86.vercel.app) (Vercel team sign-in required).  
+**Current phase:** Foundation UI prototype implemented; GitHub Actions checks pass; Vercel preview is ready. [Open the protected preview](https://assessment-workspace-g5qes0k53-imhamza86.vercel.app) (Vercel team sign-in required).  
 **Product name:** Intentionally undecided.  
 **Reference brand in submitted source:** Quizvio — inspiration only; not our brand.
 
