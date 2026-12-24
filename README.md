@@ -1,45 +1,67 @@
-# Quiz Platform Lab
+# Assessment Workspace Lab
 
-> Temporary workspace for studying a supplied quiz-platform reference and designing a distinct, substantially improved product.
+> Temporary research and planning repository for an original assessment product inspired by a supplied teacher-dashboard reference.
 
-## Current status
+**Current phase:** Reference analysis and product definition complete.  
+**Product name:** Intentionally undecided.  
+**Reference brand in submitted source:** Quizvio — inspiration only; not our brand.
 
-**Phase:** Reference collection  
-**Product name:** Temporary — to be decided after research  
-**Reference:** Quizio (inspiration and analysis only)
+## What we learned
 
-This repository is a research and planning workspace first. No product implementation or feature parity is claimed.
+The submitted HTML is a teacher-facing exam operations dashboard, not a complete quiz platform. It demonstrates an overview dashboard, exam question review, a simulated live exam view and draggable dashboard widgets. Its data and interactions are mostly local demo behavior; no real backend, AI engine, grading service, camera pipeline or live-session infrastructure is established by the source.
 
-## Workflow
+Our working direction is an original assessment workspace focused on the complete lifecycle:
 
-1. **Reference intake** — place the complete supplied HTML in [reference-drop/PASTE_REFERENCE_HTML_HERE.html](reference-drop/PASTE_REFERENCE_HTML_HERE.html).
-2. **Teardown** — inspect structure, styling, scripts, interactions, responsive behavior, accessibility, dependencies and observable functionality.
-3. **Product definition** — identify user needs, gaps, opportunities and original differentiators.
-4. **Architecture** — choose a suitable stack, system boundaries, data model and engineering standards.
-5. **Roadmap** — define milestones, acceptance criteria, risks and testing.
-6. **Build** — implement the original product only after the analysis and plan are reviewed.
+**Author → Deliver → Review → Feedback**
 
-## Repository map
+The product should prioritize reliable submissions, teacher-controlled grading, useful learning feedback, accessibility and learner privacy. We will not reproduce the reference branding, source code, sample data or visual identity.
 
-| Path | Purpose |
-|---|---|
-| `reference-drop/` | Temporary reference HTML intake area; remove when analysis is complete |
-| `research/` | Reference teardown, findings and opportunity analysis |
-| `planning/` | Product brief, architecture, roadmap and decisions |
+## Key documents
 
-## Important boundaries
+### Research
+- [Reference teardown](research/REFERENCE-TEARDOWN.md) — screens, code structure, interactions, gaps, limitations and safety observations.
+- [Product opportunity](research/PRODUCT-OPPORTUNITY.md) — target users, differentiation, MVP scope and success measures.
 
-- The reference is for learning and product analysis, not wholesale copying.
-- Do not reuse another product's branding, proprietary assets, or code without permission.
-- Rebuild ideas and capabilities independently with original UX, implementation and identity.
-- Distinguish observed facts from assumptions and recommendations.
-- Never invent test results, performance claims, users, metrics or completed features.
-- Keep secrets, credentials, personal data and private tokens out of this repository.
+### Planning
+- [Product brief](planning/PRODUCT-BRIEF.md) — vision, users, requirements, roles and acceptance criteria.
+- [Architecture](planning/ARCHITECTURE.md) — recommended stack, domain boundaries, data model, security and reliability.
+- [Roadmap](planning/ROADMAP.md) — phased implementation and exit gates.
+- [Decision log](planning/DECISIONS.md) — explicit decisions and constraints.
+- [Quality gates](planning/QUALITY-GATES.md) — security, privacy, accessibility, testing and release blockers.
 
-## Temporary reference cleanup
+## Recommended product direction
 
-The `reference-drop/` directory is intentionally temporary. After the reference has been analyzed and the resulting research has been preserved, remove that entire directory and its contents in a dedicated cleanup commit. Do not delete the research or planning records needed to explain our independent product decisions.
+A calm, reliable assessment workspace that helps educators create better assessments, run them confidently and turn results into useful learning feedback.
 
-## Contributions and changes
+The proposed initial stack is Next.js + TypeScript, Supabase Postgres/Auth and Vercel, using a modular monolith. This is a recommendation, not a provisioned or deployed system. Core product workflows must work without AI. Any AI feature will be optional, clearly labeled and subject to teacher approval.
 
-For now, keep decisions and findings documented in Markdown under `research/` and `planning/`. The implementation workflow and contribution rules will be added when the product architecture is approved.
+## Current status and next work
+
+The static reference teardown and initial product/architecture plan are documented. No production application has been implemented, deployed or tested yet.
+
+Next engineering sequence:
+1. Validate the target workflow and scope.
+2. Choose an original product name and visual identity after research.
+3. Initialize the app, CI and development environments.
+4. Implement workspace/classes and authorization.
+5. Build the question bank and assessment authoring flow.
+6. Build reliable learner attempts and submissions.
+7. Add grading, feedback and analytics.
+8. Consider bounded AI assistance only after the core lifecycle works.
+
+## Repository structure
+
+- research/ — source analysis and opportunity findings.
+- planning/ — product, architecture, roadmap, decisions and quality gates.
+- reference-drop/ — temporary source intake. It will be removed in a dedicated cleanup commit after the overall product work is complete and durable findings are retained.
+
+## Project rules
+
+- GitHub is the source of truth.
+- Treat the reference as inspiration, never as a code or brand template.
+- Keep existing repositories untouched.
+- Never invent functionality, metrics, testing or performance claims.
+- Do not ship the temporary reference folder with the product.
+- No default camera/microphone surveillance or automated misconduct decisions.
+- Preserve learner privacy, accessibility and human review as core requirements.
+- Make engineering decisions based on evidence and documented trade-offs.
