@@ -174,3 +174,10 @@
 .bank-guidance{font-size:10px;line-height:1.6;color:#627687;background:#f7f9f8;padding:11px;border-radius:6px}
 .bank-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:10px;border-top:1px solid #f0f2f3;font-size:9px;color:#929da7}.bank-card-footer a{color:#4a877d;font-weight:600}.bank-card-footer .text-action{margin:0;padding:4px}
 @media(max-width:600px){.bank-toolbar{align-items:stretch;flex-direction:column}.bank-toolbar .library-search{max-width:none}.bank-answer-grid{grid-template-columns:1fr}.bank-card{padding:14px}.bank-type{font-size:7px}}
+
+.session-planner{margin-top:22px}.session-boundary{padding:14px 16px;margin:0 0 16px;border:1px solid #dce9e4;border-radius:8px;background:#f1f7f4}
+.session-boundary strong{font-size:11px;color:#3c7668}.session-boundary p{margin:5px 0 0;font-size:10px;line-height:1.55;color:#748b83}
+.session-form{max-width:none}.session-form .form-actions{justify-content:flex-end}
+.session-list-heading{margin:26px 0 12px}.session-list-heading h2{font-size:16px}.session-list-heading h2 span{font-size:11px;color:#81928f;margin-left:5px}
+.workflow-empty{margin:25px 0;padding:52px 22px}.workflow-empty p{max-width:530px;line-height:1.7}
+@media(max-width:650px){.session-form .form-actions{align-items:stretch;flex-direction:column-reverse}.session-form .form-actions>*{width:100%}}
