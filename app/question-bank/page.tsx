@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { QuestionBank } from "@/components/question-bank";
+export default function QuestionBankPage(){return <main className="form-page"><header className="form-topbar"><Link href="/" className="form-brand"><span className="brand-symbol">a<span>.</span></span><span>ASSESSMENT WORKSPACE</span></Link><span className="preview-pill"><span/>Private local library</span></header><div className="form-content library-content"><Link href="/" className="back-link">← Back to overview</Link><div className="eyebrow">AUTHORING RESOURCES <span className="eyebrow-line"/></div><h1>Question bank</h1><p className="form-intro">Find, reuse and inspect questions you've authored.</p><QuestionBank/></div></main>}
