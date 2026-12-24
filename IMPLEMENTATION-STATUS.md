@@ -1,39 +1,54 @@
 # Implementation status
 
-**Working label:** Assessment Workspace (temporary descriptor, not a final product name)  
-**Milestone:** Foundation UI prototype  
-**Status:** Foundation UI prototype implemented. CI passed on the previous application/documentation revision; the latest documentation commit is awaiting its own CI result. A protected Vercel preview is READY.
+**Working label:** Assessment Workspace (temporary descriptor; final product name undecided)  
+**Current milestone:** Animated, customizable workspace dashboard  
+**Status:** First meaningful product rebuild pass committed; validation is running for the previous dashboard commit and the latest widget tests are queued.
 
-## What exists in this milestone
+## Delivered in the current pass
 
-- Next.js App Router + TypeScript foundation.
-- Responsive educator workspace overview with clearly labelled illustrative/sample data.
-- Assessment list search and status filters (client-side prototype behavior).
-- Two-step assessment authoring: details form plus a question builder supporting multiple-choice and short-answer items, option editing, correct-answer selection, marks, add/remove controls and local validation.
-- Temporary draft transfer and saving in browser session storage only; no backend persistence.
-- Accessible labels, keyboard focus states, reduced-motion handling and mobile layouts.
-- GitHub Actions typecheck, lint, production build and Playwright browser smoke tests all pass on commit `96cc46b`.
-- Editable Figma desktop screens for the workspace overview and assessment-authoring form ([design file](https://www.figma.com/design/uet4R6tzL8ZrVpeKeu3j52); [design notes](design/FIGMA-DESIGN.md)).
-- Environment-variable template with no credentials.
+- Replaced the single-purpose overview with a more complete dashboard composition informed by the supplied Quizvio reference.
+- Added a restrained motion layer: staggered page/card entrance, animated chart bars, row arrival, hover/press feedback and reduced-motion support.
+- Added four dashboard panels: assessment activity, score distribution, learner highlights and contextual teaching suggestions.
+- Added dashboard customization: drag-to-reorder on desktop, keyboard-accessible move controls, widget visibility toggles, browser-local save and reset.
+- Added a mobile navigation surface and single-column dashboard behavior.
+- Added Playwright coverage for widget visibility persistence, reset behavior and mobile rendering.
+- Kept all sample metrics and learner identities explicitly illustrative.
 
-## Explicitly not connected
+## Existing foundation
 
-- Authentication, organisation/workspace membership and role permissions.
-- Supabase database, migrations, Row Level Security or file storage.
-- Durable assessment/question persistence.
-- Learner-facing delivery, attempt autosave and submission receipts.
-- Grading, feedback release, reporting and analytics.
-- AI services or external notifications.
+- Next.js App Router + TypeScript.
+- Two-step assessment authoring flow with multiple-choice and short-answer questions.
+- Editable options, correct-answer selection, marks, add/remove controls and local validation.
+- Draft transfer and saving in browser session storage only.
+- CI workflow for typecheck, lint, production build and Playwright browser tests.
 
-The dashboard records are illustrative and must never be interpreted as real learners, real assessment activity or product analytics. The assessment form validates fields in the browser but does not save a draft.
+## Not yet implemented
 
-## Infrastructure decisions
+- Complete assessment lifecycle and persistent question bank.
+- Real-time live-session transport, server-authoritative timing, connection recovery or event audit.
+- Learner attempt experience, autosave, submission receipts and accommodations.
+- Submission review, rubrics, moderation and controlled feedback release.
+- Real analytics backed by persisted data.
+- Actual AI inference or model integrations.
+- Authentication, workspace membership, authorization, database, RLS or storage.
+- Production deployment.
 
-- GitHub remains the source of truth.
-- Vercel is the linked deployment target for this Next.js app. The current protected preview is ready; production remains undeployed.
-- Netlify has no existing site for this repository; a second hosting target is not needed for the first milestone.
-- The only visible Supabase project in the connected account is Attendly, which is treated as unrelated and left untouched. A dedicated project must be provisioned before database/auth work begins. See [the Supabase integration plan](supabase/README.md).
+The live-session, review and analytics panels are product workflows still to build; the dashboard's score and learner panels currently use clearly marked fictional fixtures. No AI inference, real learner records or camera monitoring is active.
 
-## Validation status
+## Infrastructure boundary
 
-The last verified CI run passed on commit `bdbef761b5abe627cc01779b4ace515adf4a48bf`; the latest documentation-only commit should be checked separately before treating the branch head as validated. A READY protected Vercel preview was reported at https://assessment-workspace-lab-git-implementation-fo-6e0717-imhamza86.vercel.app. Deployment Protection (Vercel team sign-in) remains enabled. The preview reflects the application source, not later documentation-only updates. No production deployment has been made.
+The existing Supabase project **Attendly** remains untouched. A dedicated project has not been provisioned. Backend work stays paused until the product workflows and the separate project boundary are ready.
+
+## Validation
+
+The new dashboard and test changes are committed on `implementation/foundation`. GitHub Actions is responsible for typecheck, lint, production build and browser tests. Do not mark the latest head validated until its exact commit has a successful run. The existing Vercel preview requires team sign-in and must be refreshed before visual acceptance; no production deployment has been made.
+
+## Next engineering sequence
+
+1. Verify the current dashboard CI run and repair any failures.
+2. Build the assessment management and question-bank workflows.
+3. Implement a responsible live-session operations view with real participant state only after backend contracts exist.
+4. Build teacher-led submission review and feedback release.
+5. Add analytics only from persisted, validated data.
+6. Provision isolated backend infrastructure only when owner-side organization requirements are satisfied.
+7. Complete accessibility, responsive, security and end-to-end acceptance before merge or release.
