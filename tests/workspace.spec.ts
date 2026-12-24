@@ -146,7 +146,7 @@ test.describe("session planning and honest empty states", () => {
     await page.getByRole("button", { name: "Save session plan" }).click();
     await expect(page.getByRole("status")).toContainText("not been sent to learners");
     await expect(page.getByRole("heading", { name: "Energy transfer checkpoint" })).toBeVisible();
-    await expect(page.getByText("60 MINUTES")).toBeVisible();
+    await expect(page.locator(".library-card").filter({ hasText: "60 MINUTES" })).toBeVisible();
   });
 
   test("does not invent submissions or analytics before learner results exist", async ({ page }) => {
