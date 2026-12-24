@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 type Draft = {
@@ -37,6 +38,7 @@ function makeQuestion(): Question {
 }
 
 export function QuestionBuilder() {
+  const router = useRouter();
   const [draft, setDraft] = useState<Draft | null>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [message, setMessage] = useState("");
@@ -138,7 +140,7 @@ export function QuestionBuilder() {
       const record = { ...draft, id, questions, status: "Draft", createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), totalPoints: questions.reduce((sum, question) => sum + question.points, 0) };
       window.localStorage.setItem(key, JSON.stringify([record, ...existing]));
       window.sessionStorage.removeItem(STORAGE_KEY);
-      window.location.assign(`/?created=${encodeURIComponent(id)}`);
+      router.push(`/?created=${encodeURIComponent(id)}`);
     } catch {
       setMessage("Could not save this assessment in browser storage. Check available storage and try again.");
     }
