@@ -62,7 +62,7 @@ export function Dashboard(){
   </aside>
   <main className="main-area" id="overview">
    <header className="topbar"><div className="breadcrumb"><span>Workspace</span><span className="crumb-slash">/</span><strong>Overview</strong></div><div className="topbar-actions"><span className="preview-pill"><span/>Prototype · sample data</span><button className="icon-button" type="button" aria-label="Open workspace menu" onClick={()=>setMenuOpen(!menuOpen)}><Icon name="menu"/></button></div></header>
-   {menuOpen&&<div className="mobile-nav">{["Overview","Assessments","Question bank","Insights"].map((item,i)=><a key={item} href={["#overview","#assessments","#question-bank","#insights"][i]} onClick={()=>setMenuOpen(false)}>{item}</a>)}</div>}
+   {menuOpen&&<div className="mobile-nav">{["Overview","Assessments","Question bank","Session planning","Submission review","Insights"].map((item,i)=><a key={item} href={["#overview","/assessments","/question-bank","/sessions","/review","/insights"][i]} onClick={()=>setMenuOpen(false)}>{item}</a>)}</div>}
    <div className="content-wrap">
     <section className="welcome-row reveal"><div><div className="eyebrow">WORKSPACE OVERVIEW <span className="eyebrow-line"/></div><h1>Good morning, educator.</h1><p className="welcome-copy">A clearer view of the work that moves learning forward.</p></div><Link className="primary-button" href="/assessments/new"><Icon name="plus"/>Create assessment</Link></section>
     <section className="metric-grid" aria-label="Illustrative workspace metrics">
