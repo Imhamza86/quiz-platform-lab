@@ -86,7 +86,10 @@ test.describe("assessment authoring", () => {
     await page.getByRole("link", { name: "Open assessment" }).click();
     await expect(page.getByRole("heading", { name: "Energy transfer checkpoint" })).toBeVisible();
     await expect(page.getByText("Which process transfers heat through a vacuum?")).toBeVisible();
-    await expect(page.getByText("Radiation")).toBeVisible();\n    await page.goto("/question-bank");\n    await expect(page.getByRole("heading", { name: "Question bank", exact: true })).toBeVisible();\n    await expect(page.getByText("Which process transfers heat through a vacuum?")).toBeVisible();
+    await expect(page.getByText("Radiation")).toBeVisible();
+    await page.goto("/question-bank");
+    await expect(page.getByRole("heading", { name: "Question bank", exact: true })).toBeVisible();
+    await expect(page.getByText("Which process transfers heat through a vacuum?")).toBeVisible();
   });
 
   test("explains when the question builder has no tab-local draft", async ({ page }) => {
