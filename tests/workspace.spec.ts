@@ -105,7 +105,7 @@ test.describe("dashboard customization and motion", () => {
 
     await page.getByRole("button", { name: "Customize layout" }).click();
     await expect(page.getByRole("region", { name: "Customizable dashboard panels" })).toBeVisible();
-    await page.getByRole("checkbox", { name: "Learner highlights" }).uncheck();
+    await page.locator(".widget-toggle").filter({ hasText: "Learner highlights" }).click();
     await expect(page.getByRole("heading", { name: "Learner highlights" })).toHaveCount(0);
     await page.getByRole("button", { name: "Save layout" }).click();
     await expect(page.getByRole("button", { name: "Saved" })).toBeVisible();
