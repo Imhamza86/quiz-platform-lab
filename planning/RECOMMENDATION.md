@@ -6,7 +6,7 @@
 
 The browser prototype already demonstrates the educator dashboard, authoring interactions, local question bank and session planning. Its most consequential gap is not another visual feature. It is the absence of a real teacher/learner data lifecycle.
 
-The dedicated Supabase project exists in Hamja Labs, in Mumbai, and is healthy. The initial 18-table schema, RLS policies, explicit grants and foreign-key indexes are applied. Transactional RLS smoke assertions passed. The remaining gap is connecting this foundation to the Next.js application and completing real Auth/session workflows.
+The dedicated Supabase project exists in Hamja Labs, in Mumbai, and is healthy. The initial 18-table schema, RLS policies, explicit grants and foreign-key indexes are applied. Transactional RLS smoke assertions passed. The Next.js SSR/Auth and workspace bootstrap foundation is now implemented, and the Vercel Preview/Development environment variables are configured. The remaining immediate gap is Supabase Auth redirect allowlisting and live signup/confirmation verification.
 
 ## Next vertical slice
 
@@ -50,4 +50,4 @@ No camera monitoring, face/gaze/voice analysis, automated cheating verdicts, aut
 
 ## Current status
 
-The dedicated Supabase project `mlmhpixjsykfymsvpkdd` is `ACTIVE_HEALTHY`. Migrations `20261225092537` and `20261225092725` are applied. All 18 application tables have RLS enabled. Transactional smoke assertions passed for workspace isolation, roster privacy, invoker-based workspace creation and restricted learner privileges. The Next.js application is not connected yet; the immediate implementation task is SSR Auth integration and generated database types.
+The dedicated Supabase project `mlmhpixjsykfymsvpkdd` is `ACTIVE_HEALTHY`. Migrations `20261225092537` and `20261225092725` are applied. All 18 application tables have RLS enabled. Transactional smoke assertions passed for workspace isolation, roster privacy, invoker-based workspace creation and restricted learner privileges. The application has typed Supabase clients, session refresh, account forms and workspace creation/listing code. The immediate implementation task is to configure the Auth redirect allowlist and verify a real account/workspace flow in the preview.

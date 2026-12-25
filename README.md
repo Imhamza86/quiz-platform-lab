@@ -9,7 +9,7 @@
 
 This repository is the product, research and engineering lab for an original assessment experience. It began with a teardown of a supplied interactive teacher-dashboard reference. The goal is not to clone that interface: it is to build a more trustworthy, accessible and reliable product around the real work teachers and learners need to do.
 
-> **Current stage:** the responsive educator-side prototype is implemented and its CI checks pass. The dedicated Supabase project is provisioned in Mumbai, and the first relational schema plus RLS baseline are applied and verified. The Next.js application is not connected yet; authentication and learner workflows remain next. This is not a production-ready service.
+> **Current stage:** the responsive educator-side prototype is implemented and its CI checks pass. The dedicated Supabase project is provisioned in Mumbai; its 18-table schema and RLS baseline are applied and verified. Supabase SSR clients, account entry and workspace creation routes are now implemented, with preview environment variables configured. Auth redirect allowlisting and live email-confirmation testing remain before calling account onboarding complete. This is not a production-ready service.
 
 ---
 
@@ -22,8 +22,8 @@ This repository is the product, research and engineering lab for an original ass
 | Educator interface | Responsive prototype implemented |
 | Authoring | MCQ and short-answer builder |
 | Local persistence | Browser local storage |
-| Backend | Dedicated Supabase project; 18-table schema and RLS baseline applied |
-| Automated validation | Typecheck, ESLint, production build, 9 Playwright tests; transactional RLS smoke assertions |
+| Backend | Dedicated Supabase project; 18-table schema, RLS and generated TypeScript types |\n| Account foundation | Supabase SSR clients, session refresh, sign-in/sign-up and workspace bootstrap routes implemented |
+| Automated validation | Typecheck, ESLint, production build, 11 Playwright tests; transactional RLS smoke assertions |
 | Deployment | Protected Vercel preview; no public production release |
 | Product identity | Working title only; final name undecided |
 
@@ -61,14 +61,14 @@ flowchart LR
 - Honest empty states for review and insights: no fabricated submissions, grades or learner analytics.
 - Responsive mobile navigation.
 
-### What is not connected yet
+### Account and workspace foundation\n\n- Sign-in and registration forms with server-side validation.\n- Supabase SSR browser/server clients and Next.js 16 session-refresh proxy.\n- Email confirmation callback with OTP-type validation and same-origin redirect protection.\n- Workspace selector and workspace creation through the SECURITY INVOKER RPC.\n- Dedicated project environment variables configured for the implementation preview and local development.\n- The Supabase Auth redirect allowlist still needs the preview callback URL added; live email confirmation has not yet been verified.\n\n### What is not connected yet
 
 - Authentication, workspace membership, roles and database persistence.
 - Learner assessment delivery, timed attempts, server-side autosave or submission receipts.
 - Objective grading, teacher review, result release and real analytics.
 - AI inference or automated integrity decisions.
 
-The current prototype still stores authored assessments, session plans and dashboard layout in the browser only. The backend schema now exists, but the application is not connected to it yet.
+The current prototype still stores authored assessments, session plans and dashboard layout in the browser only. The account/workspace foundation is connected to the dedicated backend, but question authoring, sessions, learner delivery and grading are not yet persisted there.
 
 ## What we learned from the reference
 
@@ -138,7 +138,7 @@ The separate existing **Attendly** project has not been used or modified. No sch
 | [Recommendation](planning/RECOMMENDATION.md) | The next build sequence and why |
 | [Decision log](planning/DECISIONS.md) | Important choices and rationale |
 | [Quality gates](planning/QUALITY-GATES.md) | Required verification before release |
-| [Backend contract](supabase/IMPLEMENTATION-CONTRACT.md) | Data invariants, authorization, RLS and adversarial tests |\n| [Security verification](supabase/SECURITY-VERIFICATION.md) | Applied migration versions, advisor results and RLS test evidence |
+| [Backend contract](supabase/IMPLEMENTATION-CONTRACT.md) | Data invariants, authorization, RLS and adversarial tests |\n| [Generated database types](lib/supabase/database.types.ts) | TypeScript contract generated from the live public schema |\n| [Security verification](supabase/SECURITY-VERIFICATION.md) | Applied migration versions, advisor results and RLS test evidence |
 | [Supabase setup](supabase/README.md) | Dedicated infrastructure and migration status |
 | [Implementation status](IMPLEMENTATION-STATUS.md) | What is actually built and what remains |
 | [Figma design notes](design/FIGMA-DESIGN.md) | Editable interface design reference |
@@ -156,7 +156,7 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-The current browser prototype does not require Supabase environment variables. Backend integration is not wired yet. When it is, copy `.env.example` to `.env.local` and use the dedicated project's URL and publishable key. Never put a service-role or secret key in a `NEXT_PUBLIC_*` variable or commit credentials.
+The dashboard prototype still renders without backend configuration. Account and workspace routes require the dedicated project's URL and publishable key. Copy `.env.example` to `.env.local` and fill them from the [dedicated project settings](https://supabase.com/dashboard/project/mlmhpixjsykfymsvpkdd). The Vercel implementation preview already has these public environment variables configured. Never put a service-role or secret key in a `NEXT_PUBLIC_*` variable or commit credentials.
 
 ## Quality checks
 

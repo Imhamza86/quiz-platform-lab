@@ -29,14 +29,14 @@ Do not commit publishable keys, secret keys, service-role keys, database passwor
 
 ## Project configuration
 
-The application will use environment variables:
+The application uses these environment variables:
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 ```
 
-Use the dedicated project URL and publishable key in local/deployment environment settings. Never put a secret key in a `NEXT_PUBLIC_*` variable. Keep `.env.local` out of Git.
+Use the dedicated project URL and publishable key in local/deployment environment settings. These are public client values; never put a secret/service-role key in a `NEXT_PUBLIC_*` variable. Keep `.env.local` out of Git.
 
 ## Migration and schema workflow
 

@@ -23,7 +23,7 @@ The migration files in this repository use the exact versions recorded by the re
 - Replaced the client-callable SECURITY DEFINER workspace RPC with SECURITY INVOKER. The two inserts are governed by grants and RLS policies.
 - Moved workspace-created audit logging into a private, non-exposed trigger function.
 - Added a deny-all authenticated policy to private answer keys as defense in depth.
-- Added covering indexes for all foreign-key relationships identified by the Supabase advisor.
+- Added covering indexes for all foreign-key relationships identified by the Supabase advisor.\n- Generated the public-schema TypeScript contract at `lib/supabase/database.types.ts`.\n- Added Supabase SSR browser/server clients, Next.js session refresh, sign-in/sign-up actions, OTP confirmation callback and workspace bootstrap routes.\n- Configured the dedicated project URL and publishable key in the Vercel implementation Preview and Development environments.
 - Supabase security, performance and health checks completed. No security or performance findings remain. Informational unused-index notices remain because the new database has no production workload yet.
 
 ## Transactional RLS smoke test
@@ -46,16 +46,16 @@ All synthetic Auth users, workspaces, memberships and classes were rolled back. 
 ## What this does not prove
 
 - It is not a penetration test or an independent security audit.
-- The application has not yet been connected to Supabase Auth.
+- The Auth code is connected to the dedicated project environment, but the Supabase Auth redirect allowlist still needs the implementation preview and localhost callback URLs.
 - Invitation redemption, assessment publishing, learner-safe payloads, timed attempts, answer autosave, submission idempotency, grading and result release are not implemented yet.
-- No real teacher/learner end-to-end browser flow has run against the database.
+- No real signup/email-confirmation or teacher/learner end-to-end browser flow has run against the database.
 - No production learner data exists.
 - Automated CI currently tests the front-end prototype; database smoke assertions are recorded here but are not yet part of CI.
 
 ## Next verification gates
 
 - Generate TypeScript types from the live schema and check schema drift.
-- Add Auth integration and test session refresh/revocation.
+- Configure the Auth redirect allowlist and test real signup/email confirmation, sign-in, session refresh and revocation.
 - Add invitation/class enrollment operations with adversarial cross-tenant tests.
 - Implement publishing and prove answer keys never appear in learner responses.
 - Test attempt deadline enforcement, stale answer revisions, reconnect recovery and idempotent submission.

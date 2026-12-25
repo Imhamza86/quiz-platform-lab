@@ -22,7 +22,7 @@
 ## Current truth and limitations
 
 - Authored assessments, session plans and dashboard layouts are stored only in the current browser; no server or cross-device persistence.
-- No Next.js authentication UI/session integration, connected workspace management, browser-to-database authoring, durable application workflows or realtime integration. The database schema and RLS policies are now present but are not yet wired to the app.
+- Supabase Auth UI and workspace routes are implemented, and Vercel preview/development environment variables are configured. The Auth redirect allowlist has not yet been configured in Supabase, so live email confirmation and real-user onboarding remain unverified.\n- Question authoring, assessment drafts, sessions, learner attempts, answers, grades and results are not yet connected to database workflows.
 - No learner-facing delivery, live-session transport, submissions, grading service, teacher review/release workflow, real analytics or AI inference.
 - Learner highlights and dashboard metrics are fictional interface fixtures, not school data.
 - No camera monitoring or automated misconduct verdicts.
@@ -39,7 +39,7 @@
 - Provisioning status: `ACTIVE_HEALTHY`.
 - Project creation quote: $0/month at provisioning; usage/optional services may have separate costs.
 - Existing Attendly project remains separate and untouched.
-- API URL and publishable key are available, but no credentials are committed and the Next.js app is not connected yet.
+- API URL and publishable key are configured as public Vercel Preview/Development environment variables; no secret/service-role credentials are committed.\n- `@supabase/ssr` and `@supabase/supabase-js` are installed with a committed npm lockfile.\n- Public-schema database types are generated at `lib/supabase/database.types.ts`.\n- Supabase Auth redirect allowlist still needs the exact implementation preview and localhost callback URLs.
 - Two migrations are applied: `20261225092537_initial_assessment_workspace` and `20261225092725_security_and_index_hardening`.\n- RLS is enabled on all 18 application tables; private answer keys have no authenticated table privileges.\n- Transaction-based RLS smoke assertions passed for tenant isolation, owner/learner row visibility, roster privacy, safe workspace bootstrap, answer-key privilege denial and restricted attempt lifecycle writes. Synthetic test records were rolled back.\n- Supabase security/performance/health checks currently report no security or performance findings; informational unused-index notices remain because the database has no workload yet.
 
 ## Documentation and research
@@ -56,7 +56,7 @@ Latest previously validated UI head `f166fa9d455aa8b9ad2c81830d13e83b87378f7e` p
 - [Push CI](https://github.com/Imhamza86/quiz-platform-lab/actions/runs/51760202186)
 - [Pull-request CI](https://github.com/Imhamza86/quiz-platform-lab/actions/runs/51760207065)
 
-The README/documentation refresh is a new commit and must pass CI on its exact head. Backend schema and workflows have not yet been tested because they have not been applied.
+The database RLS smoke assertions were executed transactionally and all test records were rolled back. The latest app CI includes typecheck, ESLint, production build and 11 Playwright tests. The Auth redirect allowlist and real email-confirmation flow still require live verification.
 
 ## Remaining milestones
 
