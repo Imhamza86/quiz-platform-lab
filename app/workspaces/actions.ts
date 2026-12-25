@@ -17,9 +17,9 @@ export async function createWorkspace(formData: FormData) {
   }
 
   const supabase = await createClient();
-  const { data, error: authError } = await supabase.auth.getClaims();
+  const { data: authData, error: authError } = await supabase.auth.getUser();
 
-  if (authError || !data.claims?.sub) {
+  if (authError || !authData?.user?.id) {
     redirect("/login?error=Your+session+has+expired.+Please+sign+in+again.");
   }
 
