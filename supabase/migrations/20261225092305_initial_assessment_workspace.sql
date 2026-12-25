@@ -412,7 +412,7 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $body$
   select
     target_user_id = (select auth.uid())
     or exists (
@@ -421,8 +421,7 @@ as $
       where c.id = target_class_id
         and private.has_workspace_role(c.workspace_id, array['owner', 'admin', 'teacher'])
     );
-$;
-
+$body$;
 create or replace function private.can_manage_question(target_question_id uuid)
 returns boolean
 language sql
