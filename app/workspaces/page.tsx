@@ -51,7 +51,7 @@ export default async function WorkspacesPage({
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getUser();
 
-  if (authError || !authData.user?.id) {
+  if (authError || !authData?.user?.id) {
     redirect("/login");
   }
 
