@@ -51,14 +51,15 @@ export default async function WorkspacesPage({
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getUser();
 
-  if (authError || !authData?.user?.id) {
+  const userId = authData?.user?.id;
+  if (authError || !userId) {
     redirect("/login");
   }
 
   const { data: memberships, error: membershipError } = await supabase
     .from("workspace_members")
     .select("workspace_id, role, status, created_at")
-    .eq("user_id", authData.user.id)
+    .eq("user_id", userId)
     .eq("status", "active")
     .order("created_at", { ascending: true });
 
