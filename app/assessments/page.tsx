@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { AssessmentLibrary } from "@/components/assessment-library";
+export default function AssessmentsPage(){return <main className="form-page"><header className="form-topbar"><Link href="/" className="form-brand"><span className="brand-symbol">a<span>.</span></span><span>ASSESSMENT WORKSPACE</span></Link><span className="preview-pill"><span/>Local workspace</span></header><div className="form-content library-content"><Link href="/" className="back-link">← Back to overview</Link><div className="eyebrow">WORKSPACE LIBRARY <span className="eyebrow-line"/></div><h1>Assessments</h1><p className="form-intro">Your authored assessment drafts, in one place.</p><AssessmentLibrary/></div></main>}
