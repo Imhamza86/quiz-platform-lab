@@ -192,7 +192,7 @@ create table public.assessment_items (
   foreign key (assessment_version_id, workspace_id)
     references public.assessment_versions(id, workspace_id) on delete restrict,
   foreign key (source_question_id, workspace_id)
-    references public.questions(id, workspace_id) on delete set null
+    references public.questions(id, workspace_id) on delete restrict
 );
 
 create table public.assessment_item_options (
@@ -403,6 +403,26 @@ as $$
   );
 $$;
 
+create or replace function private.can_read_class_member(
+  target_class_id uuid,
+  target_user_id uuid
+)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select
+    target_user_id = (select auth.uid())
+    or exists (
+      select 1
+      from public.classes c
+      where c.id = target_class_id
+        and private.has_workspace_role(c.workspace_id, array['owner', 'admin', 'teacher'])
+    );
+$;
+
 create or replace function private.can_manage_question(target_question_id uuid)
 returns boolean
 language sql
@@ -574,6 +594,7 @@ grant execute on function public.create_workspace(text) to authenticated;
 revoke all on all functions in schema private from public, anon;
 grant execute on function private.has_workspace_role(uuid, text[]) to authenticated;
 grant execute on function private.can_access_class(uuid) to authenticated;
+grant execute on function private.can_read_class_member(uuid, uuid) to authenticated;
 grant execute on function private.can_manage_question(uuid) to authenticated;
 grant execute on function private.can_manage_assessment(uuid) to authenticated;
 grant execute on function private.can_review_attempt(uuid) to authenticated;
@@ -665,7 +686,7 @@ create policy classes_delete_admin
 
 create policy class_members_select_authorized
   on public.class_members for select to authenticated
-  using (private.can_access_class(class_id));
+  using (private.can_read_class_member(class_id, user_id));
 
 create policy questions_select_teacher
   on public.questions for select to authenticated
