@@ -158,3 +158,22 @@ test.describe("session planning and honest empty states", () => {
     await expect(page.getByText("No learner attempts or verified results have been recorded in this workspace.")).toBeVisible();
   });
 });
+
+
+test.describe("account entry and backend boundary", () => {
+  test("shows sign-in and registration without pretending an unconfigured backend is live", async ({ page }) => {
+    await page.goto("/login");
+    await expect(page.getByRole("heading", { name: "Sign in to continue" })).toBeVisible();
+    await expect(page.getByLabel("Email address").first()).toBeVisible();
+    await expect(page.getByLabel("Password")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Sign in" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Create account" })).toBeDisabled();
+    await expect(page.getByText(/not connected to the dedicated Supabase project yet/i)).toBeVisible();
+  });
+
+  test("explains that workspace access needs the dedicated backend configuration", async ({ page }) => {
+    await page.goto("/workspaces");
+    await expect(page.getByRole("heading", { name: "Connect the dedicated workspace" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Return to sign in" })).toHaveAttribute("href", "/login");
+  });
+});
