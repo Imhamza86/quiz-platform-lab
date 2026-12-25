@@ -1,74 +1,114 @@
 # Implementation status
 
 **Working label:** Assessment Workspace (temporary; final product name undecided)  
-**Current milestone:** Responsive educator-side prototype validated; dedicated Supabase project provisioned; 18-table database schema and RLS baseline applied and smoke-tested; Next.js app integration next.  
-**Latest verified UI milestone:** Commit `f166fa9d455aa8b9ad2c81830d13e83b87378f7e` passed push and pull-request CI.
+**Current milestone:** Educator prototype validated; isolated Supabase schema/RLS applied; typed SSR account and workspace foundation implemented; live Auth redirect verification pending.  
+**Latest verified application head:** c99ad2ed8784ac69a537d45a1d4d5e8b53682fec
 
-## Delivered prototype
+## Delivered educator prototype
 
-- Responsive educator dashboard with staggered entrances, animated chart bars, row transitions, hover/press feedback and reduced-motion support.
-- Four dashboard panels: assessment activity, score distribution, learner highlights and teaching suggestions. Sample metrics and learner identities are illustrative.
-- Customizable dashboard: desktop drag-to-reorder, keyboard-accessible move controls, show/hide widgets, browser-local save and reset.
-- Assessment details form and multiple-choice / short-answer question builder.
-- Dynamic question authoring: editable prompts/options, correct-answer selection, marks, add/remove options, duplicate/reorder/remove questions, local validation and total-mark calculation.
-- Save validated assessments to browser local storage with generated IDs and private author preview.
-- Assessment library with search, question/mark counts, deletion and assessment detail view.
-- Question bank aggregated from locally saved assessments, with type/search filters, answer-key preview and copy-prompt action.
-- Session planning using saved assessments, planned date/time, duration and learner instructions. Plans can be listed and deleted locally.
-- Honest review and insights empty states: no invented learner submissions, grades or analytics are shown before real evidence exists.
-- Responsive mobile navigation across all workspace areas.
-- Playwright coverage for dashboard filters, widget persistence, mobile rendering, authoring, local saving, library, question bank, session planning and empty states.
+- Responsive dashboard with staggered entrances, animated chart bars, row transitions, hover/press feedback and reduced-motion support.
+- Four dashboard panels for assessment activity, score distribution, learner highlights and teaching suggestions. Sample metrics and learner identities are illustrative.
+- Customizable widgets with desktop drag-to-reorder, keyboard controls, visibility settings and browser-local save/reset.
+- Assessment details and MCQ/short-answer authoring with editable prompts/options, correct-answer selection, marks, duplication, ordering and local validation.
+- Browser-local assessment saving, library search, deletion and private preview.
+- Question bank generated from locally saved assessments, with search/type filters, answer-key preview and copy-prompt action.
+- Session planning from saved assessments, planned date/time, duration and learner instructions.
+- Honest empty states for submissions and insights; no fabricated learner records or grades.
+- Responsive mobile navigation.
 
-## Current truth and limitations
+## Delivered account and workspace foundation
 
-- Authored assessments, session plans and dashboard layouts are stored only in the current browser; no server or cross-device persistence.
-- Supabase Auth UI and workspace routes are implemented, and Vercel preview/development environment variables are configured. The Auth redirect allowlist has not yet been configured in Supabase, so live email confirmation and real-user onboarding remain unverified.\n- Question authoring, assessment drafts, sessions, learner attempts, answers, grades and results are not yet connected to database workflows.
-- No learner-facing delivery, live-session transport, submissions, grading service, teacher review/release workflow, real analytics or AI inference.
-- Learner highlights and dashboard metrics are fictional interface fixtures, not school data.
-- No camera monitoring or automated misconduct verdicts.
-- The Vercel preview is team-protected; it is not a public production deployment.
-- The PR remains draft and must not be merged or described as production-ready.
+- Installed @supabase/ssr and @supabase/supabase-js with a committed npm lockfile.
+- Generated typed public-schema definitions at lib/supabase/database.types.ts.
+- Added typed browser/server Supabase clients and a Next.js 16 proxy for cookie-based session refresh.
+- Added sign-in and registration forms with server-side validation.
+- Added email confirmation callback with OTP-type validation and same-origin redirect protection.
+- Added authenticated workspace listing and workspace creation through the SECURITY INVOKER RPC.
+- Configured dedicated Supabase URL and publishable key in Vercel Preview and Development environments.
+- Deployed the current branch preview successfully; the deployment is protected by team SSO.
+- Supabase Auth redirect allowlist still needs the implementation preview and localhost callback URLs. Live signup/email confirmation has not yet been verified.
 
 ## Backend infrastructure
 
-- Organization **Hamja Labs** is verified in the connected Supabase account.
-- Dedicated project **assessment-workspace** is provisioned under Hamja Labs.
-- Project reference: `mlmhpixjsykfymsvpkdd`.
-- Region: `ap-south-1` (Mumbai).
+- Organization: Hamja Labs.
+- Project: assessment-workspace.
+- Project reference: mlmhpixjsykfymsvpkdd.
+- Region: ap-south-1 (Mumbai).
 - Database: PostgreSQL 17.
-- Provisioning status: `ACTIVE_HEALTHY`.
-- Project creation quote: $0/month at provisioning; usage/optional services may have separate costs.
+- Status: ACTIVE_HEALTHY.
+- Provisioning quote: $0/month at creation; future usage/optional services may incur costs.
 - Existing Attendly project remains separate and untouched.
-- API URL and publishable key are configured as public Vercel Preview/Development environment variables; no secret/service-role credentials are committed.\n- `@supabase/ssr` and `@supabase/supabase-js` are installed with a committed npm lockfile.\n- Public-schema database types are generated at `lib/supabase/database.types.ts`.\n- Supabase Auth redirect allowlist still needs the exact implementation preview and localhost callback URLs.
-- Two migrations are applied: `20261225092537_initial_assessment_workspace` and `20261225092725_security_and_index_hardening`.\n- RLS is enabled on all 18 application tables; private answer keys have no authenticated table privileges.\n- Transaction-based RLS smoke assertions passed for tenant isolation, owner/learner row visibility, roster privacy, safe workspace bootstrap, answer-key privilege denial and restricted attempt lifecycle writes. Synthetic test records were rolled back.\n- Supabase security/performance/health checks currently report no security or performance findings; informational unused-index notices remain because the database has no workload yet.
+- Two migrations are applied and committed:
+  - 20261225092537_initial_assessment_workspace
+  - 20261225092725_security_and_index_hardening
+- Eighteen application tables have RLS enabled, including private.assessment_answer_keys.
+- Answer keys are stored in a non-exposed private schema with no authenticated table privileges.
+- Workspace creation uses a SECURITY INVOKER RPC; initial owner membership is enforced by RLS and column grants.
+- Class-roster policies prevent learners from reading other learners' membership rows.
+- Foreign-key advisor findings were addressed with covering indexes.
+- Supabase security/performance checks show no current security or performance findings. Informational unused-index notices remain because the database has no workload yet.
+
+## Security verification
+
+A transaction-based RLS smoke test passed for:
+1. Cross-workspace isolation.
+2. Owner and learner workspace visibility.
+3. Learner roster privacy.
+4. Workspace creation and initial owner membership through the invoker RPC.
+5. Workspace-created audit event.
+6. Prevention of direct owner-role assignment to another user.
+7. No authenticated SELECT privilege on private answer keys.
+8. No direct authenticated UPDATE privilege on attempt lifecycle.
+9. Learner denial for teacher question-bank and assessment-draft reads.
+
+Synthetic Auth users and all test rows were rolled back. The reproducible SQL is in supabase/tests/rls_smoke.sql. This is a focused RLS smoke test, not an independent penetration test.
+
+## Current truth and limitations
+
+- Authored assessments, session plans and dashboard layouts remain in browser local storage.
+- Auth routes and workspace bootstrap code are implemented, but the Supabase Auth redirect allowlist has not yet been configured; real signup and email confirmation remain unverified.
+- Class invitations/enrollment and teacher assignment workflows are not implemented.
+- Persistent question/assessment authoring, publishing, learner delivery, timed attempts, answer autosave/recovery, submissions, grading, teacher review, result release and real analytics are not implemented.
+- No AI inference or automated integrity decisions.
+- Dashboard metrics and learner highlights are fictional interface fixtures.
+- No camera monitoring or automated misconduct verdicts.
+- The Vercel preview is team-protected and is not a public production deployment.
+- PR #1 remains a draft and must not be merged or described as production-ready.
 
 ## Documentation and research
 
-- Root README rewritten as the public-facing project overview and navigation hub.
-- `research/LEARNINGS.md` records evidence-to-product decisions from the supplied reference.
-- `planning/RECOMMENDATION.md` defines the next vertical slice and release gates.
-- `supabase/README.md` reflects the real provisioned project and isolation boundary.
-- `supabase/IMPLEMENTATION-CONTRACT.md` defines data invariants, role matrix, server operations, retry rules, RLS and adversarial tests.
+- Root README is the project landing page and navigation hub.
+- research/LEARNINGS.md translates reference evidence into product decisions.
+- research/REFERENCE-TEARDOWN.md records observed behavior and reference limitations.
+- planning/RECOMMENDATION.md defines the next vertical slice and release gates.
+- supabase/IMPLEMENTATION-CONTRACT.md defines data invariants, roles, server operations, retry rules, RLS and adversarial tests.
+- supabase/SECURITY-VERIFICATION.md records database checks and limitations.
+- supabase/README.md documents project isolation, migrations and Auth setup.
 
 ## Validation
 
-Latest previously validated UI head `f166fa9d455aa8b9ad2c81830d13e83b87378f7e` passed:
-- [Push CI](https://github.com/Imhamza86/quiz-platform-lab/actions/runs/51760202186)
-- [Pull-request CI](https://github.com/Imhamza86/quiz-platform-lab/actions/runs/51760207065)
+The latest verified application head c99ad2ed8784ac69a537d45a1d4d5e8b53682fec passed both CI workflows:
+- [Push CI — run 51764456974](https://github.com/Imhamza86/quiz-platform-lab/actions/runs/51764456974)
+- [Pull-request CI — run 51764461574](https://github.com/Imhamza86/quiz-platform-lab/actions/runs/51764461574)
 
-The database RLS smoke assertions were executed transactionally and all test records were rolled back. The latest app CI includes typecheck, ESLint, production build and 11 Playwright tests. The Auth redirect allowlist and real email-confirmation flow still require live verification.
+Checks include TypeScript typecheck, ESLint, Next.js production build and 11 Playwright tests.
 
-## Remaining milestones
+The Vercel preview deployment for that head is READY:
+- [Open implementation preview](https://assessment-workspace-lab-git-implementation-fo-6e0717-imhamza86.vercel.app)
+- Build deployment: assessment-workspace-717vwwdh1-imhamza86.vercel.app
+- Preview requires team SSO.
 
-1. Establish pinned Supabase CLI and reproducible migration workflow.
-2. Create schema, constraints, indexes, grants and RLS in the dedicated project.
-3. Run cross-tenant and answer-key isolation tests; generate database types.
-4. Add Supabase Auth and server/browser client boundaries.
-5. Implement workspace/class membership and persistent question authoring.
-6. Implement immutable assessment publishing and learner-safe snapshots.
+## Next milestones
+
+1. Add the implementation preview and localhost callback URLs to Supabase Auth URL Configuration.
+2. Verify real signup, email confirmation, password sign-in/sign-out and workspace creation.
+3. Add Auth/workspace integration tests and schema-drift checks to CI.
+4. Implement class invitations/enrollment and cross-tenant negative tests.
+5. Connect the question bank and assessment drafts to durable server storage.
+6. Implement immutable publishing and learner-safe snapshots.
 7. Implement learner delivery, server-authoritative attempts, autosave, recovery and submission receipts.
 8. Implement objective grading, teacher review, grade history and controlled result release.
-9. Implement analytics only from persisted, validated events with clear sample sizes.
+9. Build analytics only from persisted, validated events.
 10. Add optional teacher-controlled AI assistance with provenance and human review.
 11. Complete security, accessibility, performance, privacy and end-to-end acceptance.
 12. Remove the reference-drop folder in a dedicated final cleanup change after product completion.

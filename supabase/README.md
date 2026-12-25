@@ -1,84 +1,89 @@
-# Supabase environment
+# Supabase setup
 
-**Organization:** Hamja Labs  
-**Project:** `assessment-workspace`  
-**Project reference:** `mlmhpixjsykfymsvpkdd`  
-**Region:** `ap-south-1` (Mumbai)  
-**Database:** PostgreSQL 17  
-**Status:** `ACTIVE_HEALTHY` — provisioned 2026-12-25.
+This repository uses one isolated Supabase project for Assessment Workspace. The existing Attendly project is unrelated and must remain untouched.
 
-[Open the dedicated project](https://supabase.com/dashboard/project/mlmhpixjsykfymsvpkdd)
+## Dedicated project
 
-## Isolation boundary
+| Property | Value |
+|---|---|
+| Organization | Hamja Labs |
+| Project | assessment-workspace |
+| Project reference | mlmhpixjsykfymsvpkdd |
+| Region | ap-south-1 (Mumbai) |
+| Database | PostgreSQL 17 |
+| Status | ACTIVE_HEALTHY |
 
-This project is dedicated to the Assessment Workspace Lab. The separate existing Attendly project is not used by this application and must remain untouched. Do not transfer data, reuse credentials or share databases between the projects.
+[Open the dedicated Supabase project](https://supabase.com/dashboard/project/mlmhpixjsykfymsvpkdd)
 
-The project creation quote returned **$0/month** at provisioning. This is not a guarantee that future usage, paid plan upgrades, storage, egress or optional services will never incur charges. Review current usage and billing before a pilot.
+The project creation quote was $0/month at provisioning. This is not a guarantee that future usage, paid plan upgrades, storage, egress or optional services will never incur charges.
 
-## Current state
+## Current implementation state
 
-- Project is created and reports `ACTIVE_HEALTHY`.
-- API URL and a publishable client key are available from the project settings.
-- No database schema has been applied.
-- No migrations have been committed.
-- No authentication provider or redirect URLs have been configured.
-- The Next.js application is not yet connected to this project.
-- No learner or production data exists here.
+- Two migrations are applied and committed under supabase/migrations.
+- All 18 application tables have RLS enabled, including the private answer-key table.
+- Tenant/role policies, explicit grants, invoker-based workspace creation and covering foreign-key indexes are in place.
+- Public-schema TypeScript definitions are generated at lib/supabase/database.types.ts.
+- Supabase SSR browser/server clients, session-refresh proxy, sign-in/sign-up routes and workspace bootstrap are implemented.
+- Vercel Preview and Development environment variables are configured for the dedicated project.
+- Supabase Auth redirect allowlist still needs the implementation preview and localhost callback URLs.
+- Live email confirmation and real-user onboarding have not yet been verified.
+- No real learner or production data exists here.
 
-Do not commit publishable keys, secret keys, service-role keys, database passwords or access tokens. The publishable key may be used by the browser when the integration is implemented; secret/service-role credentials must remain server-side only.
+## Applied schema migrations
 
-## Project configuration
+| Version | Migration | Scope |
+|---|---|---|
+| 20261225092537 | initial_assessment_workspace | 18-table domain model, private answer-key storage, RLS, explicit grants and authorization helpers |
+| 20261225092725 | security_and_index_hardening | Invoker-based workspace creation, private audit trigger, class-roster privacy, explicit answer-key deny policy and covering FK indexes |
 
-The application uses these environment variables:
+The exact migration files are tracked in this repository. See [the implementation contract](IMPLEMENTATION-CONTRACT.md) for invariants, role permissions, server operation contracts, transaction/idempotency rules and adversarial tests. See [security verification](SECURITY-VERIFICATION.md) for the test evidence and remaining limitations.
 
-```dotenv
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-```
+## Environment variables
 
-Use the dedicated project URL and publishable key in local/deployment environment settings. These are public client values; never put a secret/service-role key in a `NEXT_PUBLIC_*` variable. Keep `.env.local` out of Git.
+Copy .env.example to .env.local and set:
 
-## Migration and schema workflow
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+- NEXT_PUBLIC_SITE_URL (localhost for local development)
 
-Before adding schema:
-1. Pin and inspect the Supabase CLI version; CLI v3 changed local/remote defaults, so never assume a command targets the intended database.
-2. Initialize Supabase configuration and create migration files with `supabase migration new`.
-3. Review generated SQL as source code before applying it.
-4. Apply migrations to this project only.
-5. Verify migration history, tables, grants, RLS policies and constraints.
-6. Generate TypeScript types from the actual database.
-7. Run security/performance/health checks and adversarial RLS tests.
+The Vercel implementation Preview and Development environments already have the dedicated project URL and publishable key configured. The preview site URL is branch-scoped.
 
-Do not use the Attendly project as a staging database or fallback.
+The publishable key is intended for browser use and is not a secret. Never put a service-role or secret key in a NEXT_PUBLIC variable. Never commit .env.local.
 
-## First schema milestone
+## Auth redirect configuration required
 
-- Profiles linked to Auth users.
-- Workspaces and workspace memberships (owner/admin/teacher/learner).
-- Classes and class memberships.
-- Teacher-authored questions and options.
-- Assessments and immutable published versions.
-- Learner-safe item snapshots separated from private answer keys.
-- Assessment sessions and eligibility policies.
-- Attempts and versioned answer records.
-- Grades, grade history and explicit result releases.
-- Append-only audit events.
+In Supabase Dashboard → Authentication → URL Configuration:
 
-See [the implementation contract](IMPLEMENTATION-CONTRACT.md) for invariants, role permissions, server operation contracts, transaction/idempotency rules and adversarial tests.
+- Set Site URL to the implementation preview URL.
+- Add https://assessment-workspace-lab-git-implementation-fo-6e0717-imhamza86.vercel.app/** to Redirect URLs.
+- Add http://localhost:3000/** to Redirect URLs.
 
-## Security baseline
+The implementation preview is protected by Vercel team SSO. Sign in to the authorized Vercel account before opening it. Do not add a broad wildcard for every Vercel deployment.
 
-- Enable RLS on every browser-accessible table.
-- Use explicit grants and narrow policies; authentication alone is not authorization.
-- Check active workspace membership and role on every protected operation.
-- Do not trust client-supplied user IDs, role claims or workspace IDs.
-- Keep answer keys, unreleased grades and audit internals out of learner-facing APIs.
-- Make published versions immutable.
-- Enforce deadlines and submission state on the server.
-- Keep service-role/secret keys out of the browser and Git.
-- Test as anonymous, owner, teacher, cross-workspace teacher, learner, revoked member and another learner.
-- Run project security/performance/health checks after schema changes.
+## Migration workflow
+
+For future schema changes:
+
+1. Read the Supabase skill and current official docs.
+2. Create a migration file using the pinned Supabase CLI.
+3. Write and review SQL locally; do not change the existing Attendly project.
+4. Apply only to project mlmhpixjsykfymsvpkdd.
+5. Verify grants, RLS, foreign-key indexes and Supabase advisor findings.
+6. Generate updated public-schema types and commit the migration and type changes together.
+7. Run adversarial tests for owner, admin, teacher, learner and cross-workspace access.
+
+Never use service-role credentials in the browser. Never expose private answer keys through a learner-facing view or DTO.
+
+## Security and privacy boundary
+
+- All 18 application tables have RLS enabled.
+- Private answer keys live in a non-exposed schema with no authenticated table privileges.
+- Workspace roles are read from trusted membership rows, not user-editable Auth metadata.
+- Workspace creation runs as SECURITY INVOKER; RLS and column grants control both inserts.
+- Learners can read only their own membership/attempt/result rows, subject to the published/released workflow.
+- Client writes to attempts, answers, grades, releases and audit events are not granted directly.
+- The transaction-based RLS smoke test is in tests/rls_smoke.sql; all synthetic test records are rolled back.
 
 ## Immediate next step
 
-Establish the reproducible CLI migration workflow and apply the baseline schema to this dedicated project only. Then verify RLS before integrating application routes or moving any browser-local draft data.
+Complete the exact Auth redirect allowlist above, then verify account signup, email confirmation, password sign-in and workspace creation against this isolated project. Do not migrate browser-local assessment data until these flows and their security checks pass.

@@ -1,53 +1,53 @@
-# Product recommendation
+# Implementation recommendation
 
-**Decision:** build the smallest complete, trustworthy assessment lifecycle before expanding the feature surface.
+## Decision
 
-## Why this is the right next move
+Continue with the current modular Next.js application and the isolated Supabase project. Do not split into microservices, add AI inference or expand the dashboard with more demo widgets yet.
 
-The browser prototype already demonstrates the educator dashboard, authoring interactions, local question bank and session planning. Its most consequential gap is not another visual feature. It is the absence of a real teacher/learner data lifecycle.
-
-The dedicated Supabase project exists in Hamja Labs, in Mumbai, and is healthy. The initial 18-table schema, RLS policies, explicit grants and foreign-key indexes are applied. Transactional RLS smoke assertions passed. The Next.js SSR/Auth and workspace bootstrap foundation is now implemented, and the Vercel Preview/Development environment variables are configured. The remaining immediate gap is Supabase Auth redirect allowlisting and live signup/confirmation verification.
+The dedicated Supabase project exists in Hamja Labs, in Mumbai, and is healthy. The initial 18-table schema, RLS policies, explicit grants and foreign-key indexes are applied. Transactional RLS smoke assertions passed. Supabase SSR clients, account forms, session refresh and workspace bootstrap routes are implemented; Vercel Preview/Development environment variables are configured. The immediate blocker is the Supabase Auth redirect allowlist and live onboarding verification.
 
 ## Next vertical slice
 
-1. **Foundation:** establish the Supabase CLI/migration workflow, project configuration, baseline schema and generated TypeScript types.
-2. **Identity:** sign up/sign in, profiles, workspaces, membership roles and session handling.
-3. **Tenant boundary:** workspace/class membership, RLS policies, grants and cross-tenant negative tests.
-4. **Authoring persistence:** question bank, assessment drafts, validation and teacher-only answer keys.
-5. **Publication:** immutable version snapshots and learner-safe read DTOs.
-6. **Learner delivery:** enrollment checks, server-authoritative start/deadline, attempt creation, answer saves and reconnect recovery.
-7. **Submission:** idempotent finalization, durable receipt and objective grading.
-8. **Review:** teacher review queue, grade history and explicit result release.
-9. **Verification:** end-to-end teacher → learner → teacher → learner flow, mobile/keyboard checks, security review and CI.
+Complete this one path before adding secondary features:
 
-## Architecture choices
+1. **Auth verification:** add the implementation preview and localhost callback URLs to Supabase Auth, then test email signup, confirmation, sign-in and sign-out.
+2. **Workspace verification:** create a real workspace through the SECURITY INVOKER RPC and verify membership/session behavior in the preview.
+3. **Class enrollment:** add audited invitation redemption and class membership operations with cross-tenant negative tests.
+4. **Authoring persistence:** connect the question bank and assessment drafts, with server validation and teacher-only answer keys.
+5. **Publication:** create immutable version snapshots and learner-safe read DTOs.
+6. **Learner delivery:** enforce enrollment, server-authoritative start/deadline, attempt creation, answer saves and reconnect recovery.
+7. **Submission:** implement idempotent finalization, durable receipt and objective grading.
+8. **Review:** add the teacher review queue, grade history and explicit result release.
+9. **Verification:** run the complete teacher → learner → teacher → learner flow at mobile and desktop sizes, with keyboard and adversarial security checks.
 
-- Keep a modular monolith; do not introduce microservices for the MVP.
-- Use Next.js server-side operations for privileged transitions.
-- Use Supabase Postgres as the source of truth.
-- Keep answer keys in a private schema or narrowly protected tables, separate from learner-facing snapshots.
-- Enforce tenant/role authorization through server checks and RLS.
-- Make server timestamps authoritative.
-- Make answer saves and submissions idempotent and version-aware.
-- Add Realtime only for useful notifications; it must never replace durable writes.
-- Keep AI out of the critical path until the non-AI lifecycle is correct.
+## Why this order
+
+- Auth and tenant boundaries are prerequisites for every other workflow.
+- The database already separates answer keys from learner-safe published content; preserve that boundary in all server responses.
+- The existing prototype has useful authoring UI, but moving local data to a database before authorization and lifecycle operations are correct would create avoidable risk.
+- Real submissions and grades are the source for meaningful analytics. Do not build analytics from invented metrics.
+- AI is optional. The product should first prove that normal assessment creation, delivery and review are reliable.
+
+## Current infrastructure facts
+
+- Supabase project: assessment-workspace.
+- Project reference: mlmhpixjsykfymsvpkdd.
+- Region: ap-south-1.
+- Migrations 20261225092537 and 20261225092725 are applied.
+- RLS is enabled on all 18 application tables.
+- Transactional smoke assertions passed for workspace isolation, roster privacy, invoker-based workspace creation and restricted learner privileges.
+- Vercel preview environment variables are configured and the current deployment is READY, but preview access requires team SSO.
+- The Auth redirect allowlist still requires the implementation preview and localhost URLs.
+- The Next.js application does not yet persist question drafts, assessments, sessions, attempts, answers or grades.
 
 ## Release gates
 
-Do not call the milestone complete until:
-- A teacher can create a workspace/class and enroll a learner.
-- A published assessment is immutable and safe to expose to the learner.
-- A learner can attempt, refresh/reconnect, submit and receive a durable receipt.
-- A teacher can grade/review and deliberately release results.
-- Another workspace cannot read or mutate these records.
-- Learners cannot read answer keys, draft grades or unreleased feedback.
-- Mobile, keyboard and error/offline states are tested.
-- CI passes on the exact PR head.
-
-## Explicit non-goals for this milestone
-
-No camera monitoring, face/gaze/voice analysis, automated cheating verdicts, autonomous grade release, microservices, vector database, AI agents or institution-wide administration suite.
-
-## Current status
-
-The dedicated Supabase project `mlmhpixjsykfymsvpkdd` is `ACTIVE_HEALTHY`. Migrations `20261225092537` and `20261225092725` are applied. All 18 application tables have RLS enabled. Transactional smoke assertions passed for workspace isolation, roster privacy, invoker-based workspace creation and restricted learner privileges. The application has typed Supabase clients, session refresh, account forms and workspace creation/listing code. The immediate implementation task is to configure the Auth redirect allowlist and verify a real account/workspace flow in the preview.
+Do not call the product production-ready until:
+- Auth signup, confirmation, sign-in, sign-out and session revocation work.
+- Workspace and class membership policies pass cross-tenant negative tests.
+- Published learner payloads contain no answer keys or private grading metadata.
+- Attempt deadlines are server-authoritative; answer saves survive refresh and reconnect.
+- Submission is idempotent and produces a durable receipt.
+- Grades are auditable and learner results are hidden until explicitly released.
+- Mobile, keyboard, accessibility, privacy, backup/restore and operational checks pass.
+- CI and the exact PR head are green.
