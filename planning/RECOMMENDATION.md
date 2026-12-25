@@ -6,7 +6,7 @@
 
 The browser prototype already demonstrates the educator dashboard, authoring interactions, local question bank and session planning. Its most consequential gap is not another visual feature. It is the absence of a real teacher/learner data lifecycle.
 
-The dedicated Supabase project now exists in Hamja Labs, in Mumbai, and is healthy. That removes the infrastructure provisioning blocker. It does not mean the database schema, authentication or security policies are already implemented.
+The dedicated Supabase project exists in Hamja Labs, in Mumbai, and is healthy. The initial 18-table schema, RLS policies, explicit grants and foreign-key indexes are applied. Transactional RLS smoke assertions passed. The remaining gap is connecting this foundation to the Next.js application and completing real Auth/session workflows.
 
 ## Next vertical slice
 
@@ -50,4 +50,4 @@ No camera monitoring, face/gaze/voice analysis, automated cheating verdicts, aut
 
 ## Current status
 
-The dedicated Supabase project `mlmhpixjsykfymsvpkdd` is `ACTIVE_HEALTHY`. No schema migration or application connection has been applied yet. The first implementation task is to establish a reproducible migration workflow, then create and test the schema before wiring the UI.
+The dedicated Supabase project `mlmhpixjsykfymsvpkdd` is `ACTIVE_HEALTHY`. Migrations `20261225092537` and `20261225092725` are applied. All 18 application tables have RLS enabled. Transactional smoke assertions passed for workspace isolation, roster privacy, invoker-based workspace creation and restricted learner privileges. The Next.js application is not connected yet; the immediate implementation task is SSR Auth integration and generated database types.

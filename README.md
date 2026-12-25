@@ -9,7 +9,7 @@
 
 This repository is the product, research and engineering lab for an original assessment experience. It began with a teardown of a supplied interactive teacher-dashboard reference. The goal is not to clone that interface: it is to build a more trustworthy, accessible and reliable product around the real work teachers and learners need to do.
 
-> **Current stage:** the responsive educator-side prototype is implemented and its CI checks pass. A dedicated Supabase project has now been provisioned in Mumbai. Database schema, authentication and learner workflows are the next implementation milestone. This is not a production-ready service.
+> **Current stage:** the responsive educator-side prototype is implemented and its CI checks pass. The dedicated Supabase project is provisioned in Mumbai, and the first relational schema plus RLS baseline are applied and verified. The Next.js application is not connected yet; authentication and learner workflows remain next. This is not a production-ready service.
 
 ---
 
@@ -22,8 +22,8 @@ This repository is the product, research and engineering lab for an original ass
 | Educator interface | Responsive prototype implemented |
 | Authoring | MCQ and short-answer builder |
 | Local persistence | Browser local storage |
-| Backend | Dedicated Supabase project provisioned; schema not yet applied |
-| Automated validation | Typecheck, ESLint, production build, 9 Playwright tests |
+| Backend | Dedicated Supabase project; 18-table schema and RLS baseline applied |
+| Automated validation | Typecheck, ESLint, production build, 9 Playwright tests; transactional RLS smoke assertions |
 | Deployment | Protected Vercel preview; no public production release |
 | Product identity | Working title only; final name undecided |
 
@@ -68,7 +68,7 @@ flowchart LR
 - Objective grading, teacher review, result release and real analytics.
 - AI inference or automated integrity decisions.
 
-The current prototype stores authored assessments, session plans and dashboard layout in the browser only. The backend project exists, but the application is not connected to it yet.
+The current prototype still stores authored assessments, session plans and dashboard layout in the browser only. The backend schema now exists, but the application is not connected to it yet.
 
 ## What we learned from the reference
 
@@ -106,7 +106,7 @@ flowchart TB
 
 Postgres is the source of truth. Realtime is notification, not proof that a write succeeded. The browser is untrusted: it cannot decide a user's role, final grade, attempt deadline or submission validity.
 
-The intended stack and boundaries are documented in [Architecture](planning/ARCHITECTURE.md). The concrete data model, role matrix, server operation contracts, RLS rules and adversarial tests are in the [backend implementation contract](supabase/IMPLEMENTATION-CONTRACT.md).
+The intended stack and boundaries are documented in [Architecture](planning/ARCHITECTURE.md). The concrete data model, role matrix, server operation contracts, RLS rules and adversarial tests are in the [backend implementation contract](supabase/IMPLEMENTATION-CONTRACT.md). The first database baseline and hardening changes are tracked in [Supabase migrations](supabase/migrations/), with the initial RLS verification recorded in [security verification](supabase/SECURITY-VERIFICATION.md).
 
 ## Infrastructure
 
@@ -118,7 +118,7 @@ A dedicated project has been provisioned under **Hamja Labs**:
 | Region | Mumbai (`ap-south-1`) |
 | Project reference | `mlmhpixjsykfymsvpkdd` |
 | Database | PostgreSQL 17 |
-| Provisioning status | `ACTIVE_HEALTHY` |
+| Provisioning status | `ACTIVE_HEALTHY` |\n| Applied migrations | `20261225092537`, `20261225092725` |\n| RLS | Enabled on all 18 application tables |\n| Security check | No current security/performance findings; informational unused-index notices remain on the empty database |
 | Project creation quote | $0/month at provisioning |
 
 [Open the Supabase project](https://supabase.com/dashboard/project/mlmhpixjsykfymsvpkdd)
@@ -138,7 +138,7 @@ The separate existing **Attendly** project has not been used or modified. No sch
 | [Recommendation](planning/RECOMMENDATION.md) | The next build sequence and why |
 | [Decision log](planning/DECISIONS.md) | Important choices and rationale |
 | [Quality gates](planning/QUALITY-GATES.md) | Required verification before release |
-| [Backend contract](supabase/IMPLEMENTATION-CONTRACT.md) | Data invariants, authorization, RLS and adversarial tests |
+| [Backend contract](supabase/IMPLEMENTATION-CONTRACT.md) | Data invariants, authorization, RLS and adversarial tests |\n| [Security verification](supabase/SECURITY-VERIFICATION.md) | Applied migration versions, advisor results and RLS test evidence |
 | [Supabase setup](supabase/README.md) | Dedicated infrastructure and migration status |
 | [Implementation status](IMPLEMENTATION-STATUS.md) | What is actually built and what remains |
 | [Figma design notes](design/FIGMA-DESIGN.md) | Editable interface design reference |
