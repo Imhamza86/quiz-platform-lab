@@ -150,7 +150,7 @@ Requirements: Node.js compatible with the pinned Next.js version and npm.
 ```bash
 git clone https://github.com/Imhamza86/quiz-platform-lab.git
 cd quiz-platform-lab
-npm ci
+npm install
 npm run dev
 ```
 
