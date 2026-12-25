@@ -1,10 +1,10 @@
 # Implementation status
 
 **Working label:** Assessment Workspace (temporary descriptor; final product name undecided)  
-**Current milestone:** Animated educator workspace with local authoring, library, question bank and session planning  
-**Status:** Browser-side product prototype expanded. Latest verified validation passed on commit `89f21000992b74720fc35a15388e4383db359a3c`.
+**Current milestone:** Browser-side educator workspace complete as a prototype; backend contract prepared, infrastructure blocked on organization rename.  
+**Latest verified UI milestone:** Commit `991ccf58359dff9c13bd4d76284a2d5c17262d5d` passed push and pull-request CI (TypeScript, ESLint, Next.js production build and 9 Playwright tests).
 
-## Delivered
+## Delivered prototype
 
 - Responsive educator dashboard with staggered entrances, animated chart bars, row transitions, hover/press feedback and reduced-motion support.
 - Four dashboard panels: assessment activity, score distribution, learner highlights and teaching suggestions. Sample metrics and learner identities are clearly illustrative.
@@ -19,30 +19,40 @@
 - Responsive mobile navigation across all workspace areas.
 - Playwright coverage for dashboard filters, widget persistence, mobile rendering, authoring, local saving, library, question bank, session planning and empty states.
 
-## What is deliberately not claimed
+## Current truth and limitations
 
-- Authored assessments, session plans and dashboard layouts are stored only in this browser; no server or cross-device persistence.
-- No backend, authentication, roles, organization membership, database, RLS or durable storage.
-- No learner-facing delivery, real-time session transport, participant presence, submissions, grading service, review/release workflow, real analytics pipeline or AI inference.
-- Dashboard metrics and learner highlights are interface fixtures, not school data.
+- Authored assessments, session plans and dashboard layouts are stored only in the current browser; no server or cross-device persistence.
+- No authentication, roles, organization membership, database, RLS, durable storage or realtime backend.
+- No learner-facing delivery, live-session transport, submissions, grading service, teacher review/release workflow, real analytics or AI inference.
+- Learner highlights and dashboard metrics are fictional interface fixtures, not school data.
 - No camera monitoring or automated misconduct verdicts.
-- No production deployment. The existing Vercel preview requires team sign-in.
+- The Vercel preview is team-protected; it is not a public production deployment.
+- The PR remains draft and must not be merged or described as production-ready.
 
-## Infrastructure boundary
+## Backend preparation
 
-The existing Supabase project **Attendly** remains untouched. A dedicated project has not been provisioned. Backend work must use a separate product project and explicit authorization boundaries.
+- `supabase/IMPLEMENTATION-CONTRACT.md` now defines the first end-to-end vertical slice, data invariants, role matrix, server operation contracts, transaction/retry rules, RLS requirements, adversarial test matrix and implementation order.
+- This is a design contract only. No SQL migration has been applied and no Supabase project has been created.
+- The connected Supabase account currently reports one organization named **Attendly** and one healthy project named **Attendly**. Both remain untouched.
+- The separate **Hamja Labs** organization name is still not visible in the connected account. The available integration has no organization-rename action, so an owner-side dashboard rename is the remaining infrastructure prerequisite.
+- Once the organization is verified as Hamja Labs, quote the cost, obtain explicit approval if non-zero, and create a separate `assessment-workspace` project in `ap-south-1` (Mumbai).
 
 ## Validation
 
-The GitHub Actions workflow runs TypeScript typechecking, ESLint, a Next.js production build and Playwright browser tests. The exact latest branch head must have a successful run before this milestone is accepted. Earlier CI failures were traced to a React lint rule, a flaky widget-visibility test and source lint issues; fixes have been committed and are being revalidated.
+The latest UI milestone head `991ccf58359dff9c13bd4d76284a2d5c17262d5d` passed:
+- [Push validation](https://github.com/Imhamza86/quiz-platform-lab/actions/runs/51658208452)
+- [Pull-request validation](https://github.com/Imhamza86/quiz-platform-lab/actions/runs/51658215957)
+
+The backend contract is documentation-only and does not claim database, auth or learner workflow validation. The exact new PR head must pass CI after this documentation change.
 
 ## Remaining product milestones
 
-1. Implement learner delivery, secure attempts, autosave, submission receipts and reliable live-session transport.
-2. Build teacher-led submission review, rubric workflows, moderation and controlled feedback release.
-3. Implement analytics only from persisted, validated events with clear sample sizes.
-4. Add optional teacher-controlled AI assistance with provenance and human review.
-5. Define identity, roles, authorization, audit events, database schema and RLS before real school records are introduced.
-6. Provision isolated backend infrastructure only when the product organization boundary is ready.
-7. Complete security, accessibility, performance and end-to-end acceptance.
-8. Remove the reference-drop folder in a dedicated final cleanup change after product completion.
+1. Provision the isolated backend under Hamja Labs; keep Attendly untouched.
+2. Implement auth, workspaces, memberships, classes and RLS with cross-tenant negative tests.
+3. Implement question bank, assessment drafts and immutable published snapshots.
+4. Implement learner delivery, server-authoritative attempts, autosave, recovery and submission receipts.
+5. Implement objective grading, teacher review, grade history and controlled result release.
+6. Implement analytics only from persisted, validated events with clear sample sizes.
+7. Add optional teacher-controlled AI assistance with provenance and human review.
+8. Complete security, accessibility, performance, privacy and end-to-end acceptance.
+9. Remove the reference-drop folder in a dedicated final cleanup change after product completion.
