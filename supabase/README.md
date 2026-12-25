@@ -1,68 +1,84 @@
-# Supabase integration plan
+# Supabase environment
 
-**Parent organization:** Hamja Labs (chosen; rename still requires one owner-side dashboard action).  
-**Dedicated project:** Assessment Workspace (working project label; product brand remains undecided).  
-**Status:** Not provisioned. No database changes have been made.
+**Organization:** Hamja Labs  
+**Project:** `assessment-workspace`  
+**Project reference:** `mlmhpixjsykfymsvpkdd`  
+**Region:** `ap-south-1` (Mumbai)  
+**Database:** PostgreSQL 17  
+**Status:** `ACTIVE_HEALTHY` — provisioned 2026-12-25.
 
-## Account inventory and protection boundary
+[Open the dedicated project](https://supabase.com/dashboard/project/mlmhpixjsykfymsvpkdd)
 
-The connected Supabase account currently exposes one organization named **Attendly** and one healthy project named **Attendly**. The existing organization and project are unrelated to this product and must remain untouched.
+## Isolation boundary
 
-The intended structure is:
+This project is dedicated to the Assessment Workspace Lab. The separate existing Attendly project is not used by this application and must remain untouched. Do not transfer data, reuse credentials or share databases between the projects.
 
-- **Hamja Labs** — umbrella organization for independent future products.
-  - **Assessment Workspace** — this product's isolated Supabase project.
-- **Attendly** — existing organization/project, unchanged.
+The project creation quote returned **$0/month** at provisioning. This is not a guarantee that future usage, paid plan upgrades, storage, egress or optional services will never incur charges. Review current usage and billing before a pilot.
 
-The connected Supabase integration can list organizations, inspect projects, create projects and manage databases, but it does not expose an organization-rename action. The organization currently still reports the name **Attendly**. Do not create the new project there: the user explicitly wants the new project under the renamed Hamja Labs organization.
+## Current state
 
-**Required owner action:** In the Supabase Dashboard, rename the current organization to **Hamja Labs**. Then return here and confirm the rename is complete. We will verify the organization name before provisioning anything. Do not share passwords, access tokens or secret keys in chat.
+- Project is created and reports `ACTIVE_HEALTHY`.
+- API URL and a publishable client key are available from the project settings.
+- No database schema has been applied.
+- No migrations have been committed.
+- No authentication provider or redirect URLs have been configured.
+- The Next.js application is not yet connected to this project.
+- No learner or production data exists here.
 
-Project creation may incur a charge. The Supabase integration will quote the cost before creation; any non-zero amount must be explicitly approved before provisioning.
+Do not commit publishable keys, secret keys, service-role keys, database passwords or access tokens. The publishable key may be used by the browser when the integration is implemented; secret/service-role credentials must remain server-side only.
 
-## Project provisioning decision
+## Project configuration
 
-- Project name: `assessment-workspace` (working infrastructure name).
-- Initial region: `ap-south-1` (Mumbai), chosen for the initial India-based development/pilot context.
-- Organization: the existing organization after its name is verified as **Hamja Labs**.
-- The project must be independent of Attendly: no transfer, migration, shared database, copied data or shared credentials.
+The application will use environment variables:
 
-Wait until Supabase reports the new project as `ACTIVE_HEALTHY` before running migrations or database operations.
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```
 
-## Proposed first database milestone
+Use the dedicated project URL and publishable key in local/deployment environment settings. Never put a secret key in a `NEXT_PUBLIC_*` variable. Keep `.env.local` out of Git.
 
-The first migration should establish:
+## Migration and schema workflow
 
-- Profiles linked to Supabase Auth users.
-- Workspaces and workspace memberships with owner, admin, teacher and learner roles.
+Before adding schema:
+1. Pin and inspect the Supabase CLI version; CLI v3 changed local/remote defaults, so never assume a command targets the intended database.
+2. Initialize Supabase configuration and create migration files with `supabase migration new`.
+3. Review generated SQL as source code before applying it.
+4. Apply migrations to this project only.
+5. Verify migration history, tables, grants, RLS policies and constraints.
+6. Generate TypeScript types from the actual database.
+7. Run security/performance/health checks and adversarial RLS tests.
+
+Do not use the Attendly project as a staging database or fallback.
+
+## First schema milestone
+
+- Profiles linked to Auth users.
+- Workspaces and workspace memberships (owner/admin/teacher/learner).
 - Classes and class memberships.
-- Teacher-owned questions and answer options.
-- Assessments, immutable published versions and ordered question snapshots.
-- Learner attempts and answer records with version-consistent foreign keys.
-- Teacher grades, deliberate result releases and audit events.
+- Teacher-authored questions and options.
+- Assessments and immutable published versions.
+- Learner-safe item snapshots separated from private answer keys.
+- Assessment sessions and eligibility policies.
+- Attempts and versioned answer records.
+- Grades, grade history and explicit result releases.
+- Append-only audit events.
 
-## Security requirements
+See [the implementation contract](IMPLEMENTATION-CONTRACT.md) for invariants, role permissions, server operation contracts, transaction/idempotency rules and adversarial tests.
+
+## Security baseline
 
 - Enable RLS on every browser-accessible table.
-- Enforce workspace and class membership in policies; do not trust client-supplied role or tenant IDs.
-- Keep answer keys separate from learner-visible assessment snapshots.
-- Keep published assessment versions immutable.
-- Make server timestamps authoritative for availability, deadlines and submission.
-- Restrict attempt lifecycle transitions and privileged writes to trusted server-side functions.
-- Never expose a Supabase service-role or secret key to the browser.
-- Add cross-workspace negative tests before any learner data is used.
+- Use explicit grants and narrow policies; authentication alone is not authorization.
+- Check active workspace membership and role on every protected operation.
+- Do not trust client-supplied user IDs, role claims or workspace IDs.
+- Keep answer keys, unreleased grades and audit internals out of learner-facing APIs.
+- Make published versions immutable.
+- Enforce deadlines and submission state on the server.
+- Keep service-role/secret keys out of the browser and Git.
+- Test as anonymous, owner, teacher, cross-workspace teacher, learner, revoked member and another learner.
+- Run project security/performance/health checks after schema changes.
 
-## Integration order
+## Immediate next step
 
-1. User renames the existing organization to **Hamja Labs** in Supabase Dashboard.
-2. Verify the renamed organization through the connected account.
-3. Obtain the project-creation cost quote and secure any required approval.
-4. Create the isolated `assessment-workspace` project in Mumbai.
-5. Wait for `ACTIVE_HEALTHY`.
-6. Create and review migration files, apply migrations, and verify the schema.
-7. Generate typed database definitions.
-8. Add server-side Supabase clients and authentication.
-9. Implement workspace creation and membership policies.
-10. Add integration tests for RLS and cross-tenant isolation.
-
-No migrations, credentials or learner data are currently present in this repository. The current browser-only draft builder is a prototype and is not connected to Supabase.
+Establish the reproducible CLI migration workflow and apply the baseline schema to this dedicated project only. Then verify RLS before integrating application routes or moving any browser-local draft data.

@@ -1,57 +1,206 @@
 # Assessment Workspace Lab
 
-> Research, product design and implementation lab for an original assessment product.
+[![Quality checks](https://github.com/Imhamza86/quiz-platform-lab/actions/workflows/ci.yml/badge.svg?branch=implementation%2Ffoundation)](https://github.com/Imhamza86/quiz-platform-lab/actions/workflows/ci.yml)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Status](https://img.shields.io/badge/status-foundation%20prototype-7766A8)
 
-**Current phase:** Foundation UI prototype implemented; GitHub Actions checks pass; Vercel preview is ready. [Open the protected preview](https://assessment-workspace-lab-git-implementation-fo-6e0717-imhamza86.vercel.app) (Vercel team sign-in required).  
-**Product name:** Intentionally undecided.  
-**Reference brand in submitted source:** Quizvio — inspiration only; not our brand.
+**An educator-focused assessment workspace, designed around one dependable lifecycle: author, deliver, review and improve.**
 
-## Product direction
+This repository is the product, research and engineering lab for an original assessment experience. It began with a teardown of a supplied interactive teacher-dashboard reference. The goal is not to clone that interface: it is to build a more trustworthy, accessible and reliable product around the real work teachers and learners need to do.
 
-An educator-focused workspace for the complete assessment lifecycle:
+> **Current stage:** the responsive educator-side prototype is implemented and its CI checks pass. A dedicated Supabase project has now been provisioned in Mumbai. Database schema, authentication and learner workflows are the next implementation milestone. This is not a production-ready service.
 
-**Author → Deliver → Review → Feedback**
+---
 
-The product prioritizes dependable learner submissions, transparent teacher-led evaluation, useful learning feedback, accessibility and learner privacy. It is not a generic quiz clone and will not reproduce the reference branding, source code, sample data or visual identity.
+## At a glance
 
-## Repository guide
+| Area | Current state |
+|---|---|
+| Product direction | Teacher-first assessment lifecycle |
+| Web foundation | Next.js App Router, React, TypeScript |
+| Educator interface | Responsive prototype implemented |
+| Authoring | MCQ and short-answer builder |
+| Local persistence | Browser local storage |
+| Backend | Dedicated Supabase project provisioned; schema not yet applied |
+| Automated validation | Typecheck, ESLint, production build, 9 Playwright tests |
+| Deployment | Protected Vercel preview; no public production release |
+| Product identity | Working title only; final name undecided |
 
-### Research
-- [Reference teardown](research/REFERENCE-TEARDOWN.md)
-- [Product opportunity](research/PRODUCT-OPPORTUNITY.md)
+**Design reference:** [Editable Figma workspace](https://www.figma.com/design/uet4R6tzL8ZrVpeKeu3j52) · **Implementation:** [Current draft pull request](https://github.com/Imhamza86/quiz-platform-lab/pull/1)
 
-### Planning
-- [Product brief](planning/PRODUCT-BRIEF.md)
-- [Architecture](planning/ARCHITECTURE.md)
-- [Roadmap](planning/ROADMAP.md)
-- [Decision log](planning/DECISIONS.md)
-- [Quality gates](planning/QUALITY-GATES.md)
+## The product thesis
 
-### Implementation
-- [Implementation status](IMPLEMENTATION-STATUS.md)
-- [Editable Figma interface design](design/FIGMA-DESIGN.md)
-- app/ — Next.js App Router routes and global styles.
-- components/ — reusable product interface.
-- .github/workflows/ci.yml — typecheck, lint, production build and Playwright browser checks.
-- tests/ — browser smoke tests for dashboard filtering and the tab-local authoring flow.
-- .env.example — placeholder environment variables only.
-- [Supabase integration plan](supabase/README.md) — dedicated project and RLS rollout plan.
+Assessment software should do more than collect answers. It should help educators create meaningful assessments, deliver them reliably, review work fairly and turn evidence into useful feedback.
 
-## Current prototype
+```mermaid
+flowchart LR
+    A[Author] --> B[Deliver]
+    B --> C[Review]
+    C --> D[Feedback]
+    D --> A
+```
 
-The current browser-side prototype includes an animated, customizable educator dashboard; assessment details and question authoring; multiple-choice and short-answer questions; editable answer options, duplication and ordering; local assessment saving; an assessment library and private author preview; a question bank generated from saved work; and session planning. Submission review and insights currently show honest empty states rather than invented learner data. Dashboard layout, authored assessments and session plans are stored in this browser only. Sample metrics and learner identities are illustrative. No server, learner delivery, real analytics, grading service or AI inference is connected. The matching editable Figma file contains desktop overview and assessment-authoring pages.
+### Who it serves
+
+- **Educators:** create and reuse questions, publish assessments, manage sessions, review submissions and identify learning needs.
+- **Learners:** understand the rules, complete assessments accessibly, trust that answers are saved, recover after interruptions and receive meaningful feedback.
+- **Workspace owners:** manage membership, roles and data boundaries without unnecessary exposure to learner information.
+
+## What exists today
+
+### Educator workspace prototype
+
+- Animated, responsive dashboard with assessment activity, score distribution, learner highlights and teaching suggestions. Demo metrics and learner identities are explicitly illustrative.
+- Customizable dashboard widgets with desktop drag/reorder, keyboard controls, visibility settings and browser-local persistence.
+- Assessment details and question authoring for multiple-choice and short-answer questions.
+- Editable prompts and options, correct-answer selection, marks, duplication, reordering, removal and validation.
+- Browser-local assessment saving, searchable assessment library, detail view and private author preview.
+- Question bank aggregated from locally saved assessments, with search/type filters and answer-key preview.
+- Session planning using saved assessments, date/time, duration and learner instructions.
+- Honest empty states for review and insights: no fabricated submissions, grades or learner analytics.
+- Responsive mobile navigation.
+
+### What is not connected yet
+
+- Authentication, workspace membership, roles and database persistence.
+- Learner assessment delivery, timed attempts, server-side autosave or submission receipts.
+- Objective grading, teacher review, result release and real analytics.
+- AI inference or automated integrity decisions.
+
+The current prototype stores authored assessments, session plans and dashboard layout in the browser only. The backend project exists, but the application is not connected to it yet.
+
+## What we learned from the reference
+
+The supplied HTML is a useful interaction study, not a production architecture. Its strongest idea is the unified teacher workspace across overview, exam creation and live sessions. Its apparent live metrics, AI suggestions, camera tile, warnings and student records are local demo behavior rather than evidence of a functioning backend.
+
+The resulting product decisions:
+
+1. Preserve the coherent teacher workflow; create an original visual identity and implementation.
+2. Treat every displayed metric as a claim that needs a real source and definition.
+3. Make the learner's saved/submitted state explicit and recoverable.
+4. Let the server control permissions, deadlines, grades and submission state.
+5. Keep answer keys out of learner-facing data.
+6. Keep teachers accountable for grading and feedback decisions.
+7. Do not build covert surveillance or automated cheating verdicts.
+8. Ship one complete, reliable lifecycle before adding advanced features.
+
+The detailed evidence and limitations are in [the reference teardown](research/REFERENCE-TEARDOWN.md) and [research learnings](research/LEARNINGS.md).
 
 ## Architecture direction
 
-The proposed stack is Next.js + TypeScript, Supabase Postgres/Auth/Realtime/Storage and Vercel, using a modular monolith. Supabase must be provisioned specifically for this product before database work begins. The existing connected project named Attendly is treated as unrelated and has not been modified.
+The intended first release is a **modular monolith**, not a premature microservice system.
 
-## Project rules
+```mermaid
+flowchart TB
+    T[Teacher browser] --> WEB[Next.js application]
+    L[Learner browser] --> WEB
+    WEB --> AUTH[Supabase Auth]
+    WEB --> API[Server-side application layer]
+    API --> DB[(Postgres)]
+    API --> STORE[Private Storage]
+    API --> AUDIT[Audit events]
+    DB --> RT[Realtime notifications]
+    RT --> WEB
+```
 
-- GitHub is the source of truth.
-- Treat the reference as inspiration, never as a code or brand template.
-- Keep existing repositories and unrelated connected projects untouched.
-- Never invent functionality, metrics, testing or performance claims.
-- Do not ship the temporary reference-drop/ folder with the product.
-- No default camera/microphone surveillance or automated misconduct decisions.
-- Keep core workflows useful without AI; any future AI feature is optional and teacher-controlled.
-- Keep security, accessibility, privacy and human review as release requirements.
+Postgres is the source of truth. Realtime is notification, not proof that a write succeeded. The browser is untrusted: it cannot decide a user's role, final grade, attempt deadline or submission validity.
+
+The intended stack and boundaries are documented in [Architecture](planning/ARCHITECTURE.md). The concrete data model, role matrix, server operation contracts, RLS rules and adversarial tests are in the [backend implementation contract](supabase/IMPLEMENTATION-CONTRACT.md).
+
+## Infrastructure
+
+A dedicated project has been provisioned under **Hamja Labs**:
+
+| Property | Value |
+|---|---|
+| Project | `assessment-workspace` |
+| Region | Mumbai (`ap-south-1`) |
+| Project reference | `mlmhpixjsykfymsvpkdd` |
+| Database | PostgreSQL 17 |
+| Provisioning status | `ACTIVE_HEALTHY` |
+| Project creation quote | $0/month at provisioning |
+
+[Open the Supabase project](https://supabase.com/dashboard/project/mlmhpixjsykfymsvpkdd)
+
+The separate existing **Attendly** project has not been used or modified. No schema migrations, application credentials or learner data have been added yet. Future usage or optional services may have separate costs; the provisioning quote is not a lifetime cost guarantee.
+
+## Key documents
+
+| Document | Why it matters |
+|---|---|
+| [Product brief](planning/PRODUCT-BRIEF.md) | Users, jobs, MVP scope and acceptance criteria |
+| [Product opportunity](research/PRODUCT-OPPORTUNITY.md) | Problem, differentiation, scope and success measures to validate |
+| [Reference teardown](research/REFERENCE-TEARDOWN.md) | What the source actually does, its limitations and what not to copy |
+| [Research learnings](research/LEARNINGS.md) | Evidence-to-decision summary |
+| [Architecture](planning/ARCHITECTURE.md) | Proposed stack, modules, data boundaries and reliability |
+| [Execution roadmap](planning/ROADMAP.md) | Outcome-based phases and exit gates |
+| [Recommendation](planning/RECOMMENDATION.md) | The next build sequence and why |
+| [Decision log](planning/DECISIONS.md) | Important choices and rationale |
+| [Quality gates](planning/QUALITY-GATES.md) | Required verification before release |
+| [Backend contract](supabase/IMPLEMENTATION-CONTRACT.md) | Data invariants, authorization, RLS and adversarial tests |
+| [Supabase setup](supabase/README.md) | Dedicated infrastructure and migration status |
+| [Implementation status](IMPLEMENTATION-STATUS.md) | What is actually built and what remains |
+| [Figma design notes](design/FIGMA-DESIGN.md) | Editable interface design reference |
+
+## Run locally
+
+Requirements: Node.js compatible with the pinned Next.js version and npm.
+
+```bash
+git clone https://github.com/Imhamza86/quiz-platform-lab.git
+cd quiz-platform-lab
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+The current browser prototype does not require Supabase environment variables. Backend integration is not wired yet. When it is, copy `.env.example` to `.env.local` and use the dedicated project's URL and publishable key. Never put a service-role or secret key in a `NEXT_PUBLIC_*` variable or commit credentials.
+
+## Quality checks
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+The current CI workflow runs typecheck, lint, production build and Playwright browser smoke tests. The latest verified implementation commit is linked from the [Actions history](https://github.com/Imhamza86/quiz-platform-lab/actions/workflows/ci.yml).
+
+Passing prototype tests do not imply backend, authorization or production-readiness. Those need their own integration and security test suites.
+
+## Recommended execution order
+
+1. Establish the Supabase migration workflow and baseline schema.
+2. Implement authentication, workspace membership, classes and tenant-isolation RLS.
+3. Move question bank and assessment drafts to server persistence.
+4. Publish immutable assessment snapshots with separate private answer keys.
+5. Implement learner delivery, server-authoritative timing, autosave and durable submissions.
+6. Add objective grading, teacher review, grade history and explicit result release.
+7. Build analytics from persisted evidence, then consider optional teacher-controlled AI assistance.
+8. Complete security, accessibility, privacy, reliability and pilot acceptance.
+
+The next milestone is deliberately narrow: **a teacher creates a class, publishes an assessment, a learner completes and submits it, and the teacher reviews and releases the result — securely and reliably.**
+
+## Product principles
+
+- **Evidence over appearance:** never present sample data as live data.
+- **Reliability over feature count:** a saved answer and submission receipt must mean something.
+- **Privacy by design:** collect the minimum data needed and define retention.
+- **Human accountability:** AI can assist; it does not silently publish, grade or accuse.
+- **Accessible by default:** mobile, keyboard and assistive-technology paths are core workflows.
+- **Security at the data boundary:** authorization is enforced server-side and with tested RLS.
+- **Honest progress:** distinguish implemented, planned, simulated and unavailable behavior.
+
+## Project status and contribution
+
+This repository is actively being developed on `implementation/foundation`. [PR #1](https://github.com/Imhamza86/quiz-platform-lab/pull/1) is intentionally a draft. It must not be merged or presented as production-ready until the full lifecycle and security gates pass.
+
+Issues and focused pull requests are welcome. Please include the problem, expected behavior, verification performed and any relevant accessibility or privacy impact. Do not submit real learner data, credentials or private assessment content.
+
+---
+
+*Working title: Assessment Workspace. Final product name and public brand are intentionally undecided until user validation and naming checks are complete.*
