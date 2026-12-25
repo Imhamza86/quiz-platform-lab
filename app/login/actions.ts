@@ -9,13 +9,18 @@ function readField(formData: FormData, field: string) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function readPassword(formData: FormData) {
+  const value = formData.get("password");
+  return typeof value === "string" ? value : "";
+}
+
 export async function signIn(formData: FormData) {
   if (!isSupabaseConfigured()) {
     redirect("/login?error=The+dedicated+backend+is+not+configured+for+this+deployment.");
   }
 
   const email = readField(formData, "email").toLowerCase();
-  const password = readField(formData, "password");
+  const password = readPassword(formData);
 
   if (!email.includes("@") || password.length < 8) {
     redirect("/login?error=Enter+a+valid+email+and+your+password.");
